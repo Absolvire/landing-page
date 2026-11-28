@@ -353,6 +353,42 @@ def album_estimate(a, qty):
     return out + f'<p class="pb-hint">Bonus pentru diriginte de la {C["albumBonusMinQty"]} albume plătite.</p>'
 
 
+def price_box(lines, total_label, qty_label, unit_label, total):
+    """Caseta de preț a configuratoarelor, ca priceBox() din app.js."""
+    rows = "".join(f"<div><span>{a}</span><span>{b}</span></div>" for a, b in lines)
+    return (f'<div class="pb-lines">{rows}</div><div class="pb-total"><span>{total_label} <small>({qty_label})</small></span>'
+            f'<span>{f"<em>{unit_label}</em>" if unit_label else ""}<b>{total}</b></span></div>')
+
+
+def hat_config(html):
+    """Configuratorul tocii (toca.html) în starea inițială, ca initHat() din app.js: toca vișinie, panglica bej,
+    fără personalizare. Butoanele de culoare, panglicile, eticheta de pe previzualizare și prețul sunt deja în
+    HTML, deci formularul nu se mai rearanjează când rulează scriptul. Implicitele sunt aceleași ca în initHat()."""
+    o = data["outfit"]
+    color = next((r for r in o["robes"] if r["id"] == "visiniu"), o["robes"][0])
+    ribbon = next((s for s in o["scarves"] if s["id"] == "bej"), o["scarves"][0])
+    picks = "".join(f'<button type="button" class="robe-pick{" is-on" if r is color else ""}" data-hcolor="{e(r["id"])}"'
+                    f' aria-pressed="{"true" if r is color else "false"}"><img src="{e(thumb(r["hat"]))}" alt="" loading="lazy"'
+                    f' fetchpriority="low"><span>{e(r["name"])}</span></button>' for r in o["robes"])
+    qty, price = int(re.search(r'value="(\d+)" data-h-qty', html).group(1)), data["singles"]["palarie"]
+    reps = {
+        "data-h-colors></div>": f"data-h-colors>{picks}</div>",
+        "data-h-ribbons></div>": f"data-h-ribbons>{''.join(swatch(s, 'ribbon', s is ribbon) for s in o['scarves'])}</div>",
+        "<strong data-h-color-name></strong>": f"<strong data-h-color-name>{e(color['name'])}</strong>",
+        "<strong data-h-ribbon-name></strong>": f"<strong data-h-ribbon-name>{e(ribbon['name'])} · cod {e(ribbon['code'])}</strong>",
+        "data-h-ribbon></span>": (f'data-h-ribbon><i style="--a:{e(ribbon["hex"])};--b:{e(ribbon["hex"])}"></i>'
+                                  f'Panglică {e(ribbon["name"].lower())} · medalion {C["promoYear"]}</span>'),
+        "data-h-year min=": f'data-h-year value="{C["promoYear"]}" min=',
+        'data-h-price aria-live="polite"></div>': ('data-h-price aria-live="polite">'
+            + price_box([("Tocă cu bentiță și ciucure cu anul", f"{price} lei / buc.")], "Total estimat", f"{qty} bucăți",
+                        f"{qty} × {price} lei", lei(qty * price)) + "</div>"),
+    }
+    for old, new in reps.items():
+        assert html.count(old) == 1, old
+        html = html.replace(old, new)
+    return html
+
+
 def prerender(html, album=None):
     html = html.replace("data-album-cards></div>", f"data-album-cards>{album_cards()}</div>")
     html = html.replace("data-compare><thead></thead><tbody></tbody></table>", f"data-compare>{compare_table()}</table>")
@@ -369,6 +405,8 @@ def prerender(html, album=None):
         html = html.replace("data-model-tabs></nav>", f"data-model-tabs>{model_tabs(album['id'])}</nav>")
         html = html.replace("data-interior></ol>", f"data-interior>{interior(album)}</ol>")
         html = studio(html, album)
+    if "data-h-colors></div>" in html:
+        html = hat_config(html)
     return html
 
 

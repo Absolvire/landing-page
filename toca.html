@@ -277,7 +277,7 @@
       <div class="config-preview">
         <div class="stage">
           <div class="stage-hat hat"><img class="hat-img" data-h-img src="assets/img/palarie-visiniu.webp" alt="Toca de absolvire vișinie cu bentiță și ciucure cu anul" srcset="assets/img/palarie-visiniu-480.webp 480w, assets/img/palarie-visiniu-800.webp 800w, assets/img/palarie-visiniu.webp 900w" sizes="(max-width: 760px) 74vw, 484px" width="900" height="638"><span class="hat-band" data-h-band><img src="assets/img/bentita-visiniu.webp" alt="" srcset="assets/img/bentita-visiniu-480.webp 480w, assets/img/bentita-visiniu-800.webp 800w, assets/img/bentita-visiniu.webp 900w" sizes="(max-width: 760px) 74vw, 484px" width="900" height="638"></span></div>
-          <span class="stage-badge" data-h-ribbon></span>
+          <span class="stage-badge" data-h-ribbon><i style="--a:#e9cf9d;--b:#e9cf9d"></i>Panglică bej · medalion 2027</span>
         </div>
         <ul class="includes compact">
           <li>Toca (pălăria de absolvire cu capac pătrat) în negru, albastru sau vișiniu</li>
@@ -289,12 +289,12 @@
 
       <form class="config-panel" onsubmit="return false">
         <fieldset class="opt">
-          <legend><span class="step">1</span> Culoarea tocii: <strong data-h-color-name></strong></legend>
-          <div class="robe-picks hat-picks" data-h-colors></div>
+          <legend><span class="step">1</span> Culoarea tocii: <strong data-h-color-name>Vișiniu</strong></legend>
+          <div class="robe-picks hat-picks" data-h-colors><button type="button" class="robe-pick" data-hcolor="negru" aria-pressed="false"><img src="assets/img/palarie-negru-240.webp" alt="" loading="lazy" fetchpriority="low" width="240" height="171"><span>Negru</span></button><button type="button" class="robe-pick" data-hcolor="albastru" aria-pressed="false"><img src="assets/img/palarie-albastru-240.webp" alt="" loading="lazy" fetchpriority="low" width="240" height="171"><span>Albastru</span></button><button type="button" class="robe-pick is-on" data-hcolor="visiniu" aria-pressed="true"><img src="assets/img/palarie-visiniu-240.webp" alt="" loading="lazy" fetchpriority="low" width="240" height="171"><span>Vișiniu</span></button></div>
         </fieldset>
         <fieldset class="opt">
-          <legend><span class="step">2</span> Panglica: <strong data-h-ribbon-name></strong></legend>
-          <div class="swatches swatches-code" data-h-ribbons></div>
+          <legend><span class="step">2</span> Panglica: <strong data-h-ribbon-name>Bej · cod 21</strong></legend>
+          <div class="swatches swatches-code" data-h-ribbons><button type="button" class="sw is-on" style="--sw:#e9cf9d" data-sw="ribbon" data-id="bej" aria-pressed="true" title="Bej · cod 21"><span class="sw-chip"></span><span class="sw-name">Bej<small>cod 21</small></span></button><button type="button" class="sw" style="--sw:#f2f2ee" data-sw="ribbon" data-id="alb" aria-pressed="false" title="Alb · cod 1"><span class="sw-chip"></span><span class="sw-name">Alb<small>cod 1</small></span></button><button type="button" class="sw" style="--sw:#f4a8c8" data-sw="ribbon" data-id="roz" aria-pressed="false" title="Roz · cod 10"><span class="sw-chip"></span><span class="sw-name">Roz<small>cod 10</small></span></button><button type="button" class="sw" style="--sw:#cf122d" data-sw="ribbon" data-id="rosu" aria-pressed="false" title="Roșu · cod 3"><span class="sw-chip"></span><span class="sw-name">Roșu<small>cod 3</small></span></button><button type="button" class="sw" style="--sw:#790d2d" data-sw="ribbon" data-id="visiniu" aria-pressed="false" title="Vișiniu · cod 12"><span class="sw-chip"></span><span class="sw-name">Vișiniu<small>cod 12</small></span></button><button type="button" class="sw" style="--sw:#f38a32" data-sw="ribbon" data-id="orange" aria-pressed="false" title="Orange · cod 15"><span class="sw-chip"></span><span class="sw-name">Orange<small>cod 15</small></span></button><button type="button" class="sw" style="--sw:#eddb40" data-sw="ribbon" data-id="galben" aria-pressed="false" title="Galben · cod 6"><span class="sw-chip"></span><span class="sw-name">Galben<small>cod 6</small></span></button><button type="button" class="sw" style="--sw:#329c4d" data-sw="ribbon" data-id="verde" aria-pressed="false" title="Verde · cod 19"><span class="sw-chip"></span><span class="sw-name">Verde<small>cod 19</small></span></button><button type="button" class="sw" style="--sw:#35bad1" data-sw="ribbon" data-id="caraibe" aria-pressed="false" title="Caraibe · cod 30"><span class="sw-chip"></span><span class="sw-name">Caraibe<small>cod 30</small></span></button><button type="button" class="sw" style="--sw:#9fc9e8" data-sw="ribbon" data-id="sky" aria-pressed="false" title="Sky · cod 24"><span class="sw-chip"></span><span class="sw-name">Sky<small>cod 24</small></span></button><button type="button" class="sw" style="--sw:#143da1" data-sw="ribbon" data-id="albastru" aria-pressed="false" title="Albastru · cod 2"><span class="sw-chip"></span><span class="sw-name">Albastru<small>cod 2</small></span></button><button type="button" class="sw" style="--sw:#602d83" data-sw="ribbon" data-id="mov" aria-pressed="false" title="Mov · cod 29"><span class="sw-chip"></span><span class="sw-name">Mov<small>cod 29</small></span></button></div>
           <p class="hint">Panglica se alege independent de culoarea tocii.</p>
         </fieldset>
         <fieldset class="opt">
@@ -309,13 +309,13 @@
         <fieldset class="opt">
           <legend><span class="step">4</span> Anul promoției și cantitatea</legend>
           <div class="grid-2">
-            <label>Anul promoției<input type="number" data-h-year min="2024" max="2100"></label>
+            <label>Anul promoției<input type="number" data-h-year value="2027" min="2024" max="2100"></label>
             <label>Cantitate
               <span class="stepper"><button type="button" data-step="-1" aria-label="Mai puțin">−</button><input type="number" min="1" value="25" data-h-qty inputmode="numeric"><button type="button" data-step="1" aria-label="Mai mult">+</button></span>
             </label>
           </div>
         </fieldset>
-        <div class="price-box" data-h-price aria-live="polite"></div>
+        <div class="price-box" data-h-price aria-live="polite"><div class="pb-lines"><div><span>Tocă cu bentiță și ciucure cu anul</span><span>50 lei / buc.</span></div></div><div class="pb-total"><span>Total estimat <small>(25 bucăți)</small></span><span><em>25 × 50 lei</em><b>1.250 lei</b></span></div></div>
         <button class="btn btn-primary btn-block" type="button" data-h-add>Adaugă în cererea de ofertă <span aria-hidden="true">→</span></button>
       </form>
     </div>

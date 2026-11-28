@@ -9,6 +9,8 @@ Toca ta. Designul tău.
 
 ![Toca de absolvire vișinie cu bentiță și ciucure cu anul](https://www.absolvire.ro/assets/img/palarie-visiniu.webp)
 
+Panglică bej · medalion 2027
+
 - Toca (pălăria de absolvire cu capac pătrat) în negru, albastru sau vișiniu
 - Bentiță satinată colorată și ciucure cu medalionul auriu al anului
 - Toca se cumpără separat, fără obligația de a alege robă sau eșarfă
