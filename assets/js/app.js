@@ -420,9 +420,11 @@
     if (!root) return;
     const st = { robe: O.robes.find((r) => r.id === "visiniu") || O.robes[0], scarf: scarfById("bej") || O.scarves[0], badge: "insigna", rosette: null, rosetteManual: false, cap: "none", diploma: "a4" };
     const yearIn = $("[data-o-year]"); yearIn.value = C.promoYear;
-    $("[data-o-robes]").innerHTML = O.robes.map((r) => `<button type="button" class="robe-pick" data-robe="${esc(r.id)}" aria-pressed="false"><img src="${esc(small(r.img))}" alt="" loading="lazy"><span>${esc(r.name)}</span></button>`).join("");
-    $("[data-o-scarves]").innerHTML = O.scarves.map((s) => swatchHtml(s, false, "scarf")).join("");
-    $("[data-o-rosettes]").innerHTML = rosettes.map((s) => swatchHtml(s, false, "rosette")).join("");
+    // Robele, eșarfele, rozetele, textele, prețul și rezumatul vin deja în HTML de la build (_src/build.py:
+    // outfit_config()), în starea inițială de mai sus; render() le actualizează la fiecare alegere.
+    if (!prerendered($("[data-o-robes]"))) $("[data-o-robes]").innerHTML = O.robes.map((r) => `<button type="button" class="robe-pick" data-robe="${esc(r.id)}" aria-pressed="false"><img src="${esc(small(r.img))}" alt="" loading="lazy" fetchpriority="low"><span>${esc(r.name)}</span></button>`).join("");
+    if (!prerendered($("[data-o-scarves]"))) $("[data-o-scarves]").innerHTML = O.scarves.map((s) => swatchHtml(s, false, "scarf")).join("");
+    if (!prerendered($("[data-o-rosettes]"))) $("[data-o-rosettes]").innerHTML = rosettes.map((s) => swatchHtml(s, false, "rosette")).join("");
 
     // Robă neagră → recomandare în culoarea eșarfei; robă colorată → culoarea robei.
     const recommended = () => (st.robe.id === "negru" ? st.scarf : rosetteById(st.robe.id) || st.scarf);

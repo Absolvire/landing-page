@@ -19,6 +19,8 @@ Diploma A4 este inclusă în preț
 - Insignă sau cocardă personalizată
 - Diplomă A4 inclusă în preț
 
+**Alegerea voastră:** Robă vișiniu · Eșarfă bej (imprimare neagră) · Insignă · Tocă vișiniu cu panglică bej · Diplomă A4 inclusă
+
 ## Completează momentul de premiere
 
 ![Medalii pentru premiere](https://www.absolvire.ro/assets/img/lauri.webp)

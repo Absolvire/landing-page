@@ -55,9 +55,11 @@ except ImportError:  # pragma: no cover - fără scripts/, dimensiunile rămân 
 _DIMS = {}
 
 
-# Imagini responsive: variantele <nume>-480/-800.webp și lățimile afișate (sizes) vin din
-# scripts/responsive_images.py; fără ele, <img> rămâne doar cu src.
-VARIANT_WIDTHS = (480, 800, 1200)
+# Imagini responsive: variantele <nume>-240/-480/-800.webp și lățimile afișate (sizes) vin din
+# scripts/responsive_images.py; fără ele, <img> rămâne doar cu src. Un `sizes` scris în șablon pe un <img>
+# are prioritate față de _src/image_sizes.json (care ține lățimea cea mai mare a imaginii pe tot site-ul),
+# pentru imaginile afișate mult mai mic într-un loc anume (ex. toca și diploma de pe manechinul ținutei).
+VARIANT_WIDTHS = (240, 480, 800, 1200)
 _SIZES_FILE = SRC / "image_sizes.json"
 IMAGE_SIZES = json.loads(_SIZES_FILE.read_text(encoding="utf8")) if _SIZES_FILE.is_file() else {}
 
@@ -66,7 +68,7 @@ def srcset(src, natural_w):
     """(srcset, sizes) pentru o imagine din assets/img care are variante mai mici, altfel None."""
     path = ROOT / src
     variants = [(w, f"{src[:-5]}-{w}.webp") for w in VARIANT_WIDTHS
-                if src.endswith(".webp") and path.with_name(f"{path.stem}-{w}.webp").is_file()]
+                if src.endswith(".webp") and w < natural_w and path.with_name(f"{path.stem}-{w}.webp").is_file()]
     if not variants:
         return None
     candidates = ", ".join(f"{u} {w}w" for w, u in variants) + f", {src} {natural_w}w"
@@ -88,11 +90,12 @@ def img_dims(html):
         if path not in _DIMS:
             _DIMS[path] = image_size(path)
         w, h = _DIMS[path]
+        own_sizes = re.search(r'\ssizes="([^"]+)"', tag)
         tag = re.sub(r'\s(?:width|height|srcset|sizes)="[^"]*"', "", tag)
         extra = ""
         rs = srcset(src.group(1), w)
         if rs:
-            extra = f' srcset="{rs[0]}" sizes="{rs[1]}"'
+            extra = f' srcset="{rs[0]}" sizes="{own_sizes.group(1) if own_sizes else rs[1]}"'
         return re.sub(r"\s*/?>$", f'{extra} width="{w}" height="{h}">', tag)
     return re.sub(r"<img\b[^>]*>", repl, html)
 
@@ -339,6 +342,11 @@ def studio(html, a):
 BONUS_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-4-6-1s6 1 6 1Zm0 0c2-4 6-4 6-1s-6 1-6 1Z"/></svg>')
 
 
+def bonus_box(title, sub):
+    """Caseta „Bonus pentru diriginte”, ca bonusBox() din app.js."""
+    return f'<div class="pb-bonus">{BONUS_ICON}<div><b>{title}</b><small>{sub}</small></div><span>0 lei</span></div>'
+
+
 def album_estimate(a, qty):
     """Estimarea pentru cantitatea inițială din formular, ca renderEstimate() din app.js."""
     if qty >= C["albumMinQty"]:
@@ -348,8 +356,7 @@ def album_estimate(a, qty):
         out = ('<div class="est-row quote"><span>Ofertă personalizată pentru această cantitate</span><b>Preț de confirmat</b></div>'
                '<p class="micro">Modelul și opțiunile se păstrează; cererea se trimite normal.</p>')
     if qty >= C["albumBonusMinQty"]:
-        return out + (f'<div class="pb-bonus">{BONUS_ICON}<div><b>Bonus: 1 album pentru diriginte</b>'
-                      f'<small>{qty} albume plătite + 1 album gratuit</small></div><span>0 lei</span></div>')
+        return out + bonus_box("Bonus: 1 album pentru diriginte", f"{qty} albume plătite + 1 album gratuit")
     return out + f'<p class="pb-hint">Bonus pentru diriginte de la {C["albumBonusMinQty"]} albume plătite.</p>'
 
 
@@ -360,13 +367,20 @@ def price_box(lines, total_label, qty_label, unit_label, total):
             f'<span>{f"<em>{unit_label}</em>" if unit_label else ""}<b>{total}</b></span></div>')
 
 
+# Culorile cu care pornesc configuratoarele tocii și ținutei (aceleași ca în initHat() / initOutfit() din app.js)
+DEFAULT_ROBE, DEFAULT_SCARF = "visiniu", "bej"
+
+
+def by_id(items, id_):
+    return next((x for x in items if x["id"] == id_), items[0])
+
+
 def hat_config(html):
     """Configuratorul tocii (toca.html) în starea inițială, ca initHat() din app.js: toca vișinie, panglica bej,
     fără personalizare. Butoanele de culoare, panglicile, eticheta de pe previzualizare și prețul sunt deja în
     HTML, deci formularul nu se mai rearanjează când rulează scriptul. Implicitele sunt aceleași ca în initHat()."""
     o = data["outfit"]
-    color = next((r for r in o["robes"] if r["id"] == "visiniu"), o["robes"][0])
-    ribbon = next((s for s in o["scarves"] if s["id"] == "bej"), o["scarves"][0])
+    color, ribbon = by_id(o["robes"], DEFAULT_ROBE), by_id(o["scarves"], DEFAULT_SCARF)
     picks = "".join(f'<button type="button" class="robe-pick{" is-on" if r is color else ""}" data-hcolor="{e(r["id"])}"'
                     f' aria-pressed="{"true" if r is color else "false"}"><img src="{e(thumb(r["hat"]))}" alt="" loading="lazy"'
                     f' fetchpriority="low"><span>{e(r["name"])}</span></button>' for r in o["robes"])
@@ -382,6 +396,50 @@ def hat_config(html):
         'data-h-price aria-live="polite"></div>': ('data-h-price aria-live="polite">'
             + price_box([("Tocă cu bentiță și ciucure cu anul", f"{price} lei / buc.")], "Total estimat", f"{qty} bucăți",
                         f"{qty} × {price} lei", lei(qty * price)) + "</div>"),
+    }
+    for old, new in reps.items():
+        assert html.count(old) == 1, old
+        html = html.replace(old, new)
+    return html
+
+
+def outfit_config(html):
+    """Configuratorul ținutei complete (vestimentatie.html) în starea inițială, ca initOutfit() din app.js: robă
+    vișinie, eșarfă bej, insignă, tocă fără personalizare, diplomă A4. Butoanele de robă, culorile de eșarfă și de
+    rozetă, textele alese, prețul și rezumatul sunt deja în HTML, deci formularul nu se mai rearanjează când rulează
+    scriptul. Miniaturile robelor au fetchpriority="low", ca să nu concureze cu imaginile manechinului."""
+    o = data["outfit"]
+    robe, scarf = by_id(o["robes"], DEFAULT_ROBE), by_id(o["scarves"], DEFAULT_SCARF)
+    rosettes = o["scarves"] + o.get("extraRosettes", [])
+    # rozeta recomandată: în culoarea robei; la roba neagră, în culoarea eșarfei
+    rosette = scarf if robe["id"] == "negru" else next((r for r in rosettes if r["id"] == robe["id"]), scarf)
+    print_word = "albă" if scarf.get("print") == "alb" else "neagră"
+    picks = "".join(f'<button type="button" class="robe-pick{" is-on" if r is robe else ""}" data-robe="{e(r["id"])}"'
+                    f' aria-pressed="{"true" if r is robe else "false"}"><img src="{e(thumb(r["img"]))}" alt="" loading="lazy"'
+                    f' fetchpriority="low"><span>{e(r["name"])}</span></button>' for r in o["robes"])
+    qty, unit = int(re.search(r'value="(\d+)" data-o-qty', html).group(1)), o["basePriceInsigna"]
+    bonus = C["outfitBonusMinQty"]
+    price = (price_box([("Pachet de bază <small>(robă + tocă + eșarfă + insignă + diplomă A4)</small>", f"{unit} lei / pachet")],
+                       "Total estimat", f"{qty} pachete plătite", f"{unit} lei / pachet", lei(unit * qty))
+             + '<p class="pb-dip">Diploma A4 este inclusă în preț.</p>'
+             + (bonus_box("Bonus: 1 pachet pentru diriginte", f"{qty} pachete plătite + 1 pachet gratuit") if qty >= bonus
+                else f'<p class="pb-hint">Bonus pentru diriginte de la {bonus} pachete plătite.</p>'))
+    reps = {
+        "data-o-robes></div>": f"data-o-robes>{picks}</div>",
+        "data-o-scarves></div>": f"data-o-scarves>{''.join(swatch(s, 'scarf', s is scarf) for s in o['scarves'])}</div>",
+        "data-o-rosettes></div>": f"data-o-rosettes>{''.join(swatch(s, 'rosette', s is rosette) for s in rosettes)}</div>",
+        "<strong data-o-robe-name></strong>": f"<strong data-o-robe-name>{e(robe['name'])}</strong>",
+        "<strong data-o-scarf-name></strong>": f"<strong data-o-scarf-name>{e(scarf['name'])} · cod {e(scarf['code'])}</strong>",
+        "<strong data-o-cap-name></strong>": "<strong data-o-cap-name>fără personalizare</strong>",
+        "<strong data-o-rosette-name></strong>": f"<strong data-o-rosette-name>{e(rosette['name'])}</strong>",
+        "data-o-rosette-rec></span>": "data-o-rosette-rec>recomandat</span>",
+        "data-o-print></p>": (f'data-o-print><i style="--sw:{e(scarf["hex"])}"></i>Imprimare <b>{print_word}</b> pe eșarfa '
+                              f'{e(scarf["name"].lower())}. Panglica tocii preia culoarea eșarfei.</p>'),
+        "data-o-year min=": f'data-o-year value="{C["promoYear"]}" min=',
+        'data-o-price aria-live="polite"></div>': f'data-o-price aria-live="polite">{price}</div>',
+        'data-o-summary aria-live="polite"></div>': (
+            f'data-o-summary aria-live="polite"><b>Alegerea voastră:</b> Robă {e(robe["name"].lower())} · Eșarfă {e(scarf["name"].lower())}'
+            f' (imprimare {print_word}) · Insignă · Tocă {e(robe["name"].lower())} cu panglică {e(scarf["name"].lower())} · Diplomă A4 inclusă</div>'),
     }
     for old, new in reps.items():
         assert html.count(old) == 1, old
@@ -407,6 +465,8 @@ def prerender(html, album=None):
         html = studio(html, album)
     if "data-h-colors></div>" in html:
         html = hat_config(html)
+    if "data-o-robes></div>" in html:
+        html = outfit_config(html)
     return html
 
 
