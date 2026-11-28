@@ -1,4 +1,4 @@
-# Albume de absolvire, robe și toci Promoția 2027 — Ani de povești. *Amintiri în culorile voastre.*
+# Albume de absolvire, robe și toci Promoția 2027 — Albume, robe și *festivități de absolvire*
 
 > Din 2002, albume de absolvire cu selecție online a fotografiilor, robe de închiriat, toci și eșarfe personalizate, festivități și baluri.
 

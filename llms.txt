@@ -8,18 +8,20 @@ Linkurile de mai jos duc la versiunea Markdown a fiecărei pagini; pagina HTML a
 
 ## Albume de absolvire
 Prețuri per elev pentru minimum 15 albume contra cost, cu ședința foto inclusă; sub prag, ofertă personalizată. De la 15 albume plătite, 1 album gratuit pentru diriginte.
-- [Economy](https://www.absolvire.ro/album-economy.md): 120 lei/elev — A4, copertă tip revistă, pagini flexibile capsate, 1 fotografie / elev.
-- [Velvet](https://www.absolvire.ro/album-velvet.md): 200 lei/elev — 20 × 20 cm, copertă de catifea cu fundă, pagini flexibile broșate, 2 fotografii / elev.
-- [Deluxe](https://www.absolvire.ro/album-deluxe.md): 230 lei/elev — A4, copertă rigidă din catifea, pagini flexibile broșate, portret și semigrup.
-- [Class](https://www.absolvire.ro/album-class.md): 260 lei/elev — 20 × 20 cm, copertă personalizată, printată, pagini groase lay-flat, 2 elevi / pagină.
-- [Elite](https://www.absolvire.ro/album-elite.md): 320 lei/elev — 25 × 25 cm, catifea cu inserție personalizată, pagini lay-flat, pagină proprie cu 3 fotografii.
+- [Album de absolvire Economy](https://www.absolvire.ro/album-economy.md) (https://www.absolvire.ro/album-economy): 120 lei/elev — A4, copertă tip revistă, pagini flexibile capsate, 1 fotografie / elev.
+- [Album de absolvire Velvet](https://www.absolvire.ro/album-velvet.md) (https://www.absolvire.ro/album-velvet): 200 lei/elev — 20 × 20 cm, copertă de catifea cu fundă, pagini flexibile broșate, 2 fotografii / elev.
+- [Album de absolvire Deluxe](https://www.absolvire.ro/album-deluxe.md) (https://www.absolvire.ro/album-deluxe): 230 lei/elev — A4, copertă rigidă din catifea, pagini flexibile broșate, portret și semigrup.
+- [Album de absolvire Class](https://www.absolvire.ro/album-class.md) (https://www.absolvire.ro/album-class): 260 lei/elev — 20 × 20 cm, copertă personalizată, printată, pagini groase lay-flat, 2 elevi / pagină.
+- [Album de absolvire Elite](https://www.absolvire.ro/album-elite.md) (https://www.absolvire.ro/album-elite): 320 lei/elev — 25 × 25 cm, catifea cu inserție personalizată, pagini lay-flat, pagină proprie cu 3 fotografii.
 - [Comparație modele](https://www.absolvire.ro/albume.md)
 
 ## Vestimentație
 - [Ținuta completă](https://www.absolvire.ro/vestimentatie.md): robă închiriată + tocă + eșarfă + insignă + diplomă A4, 100 lei/elev; cu cocardă 110 lei. Design comun pe capac +20 lei. De la 15 pachete plătite, 1 pachet gratuit pentru diriginte.
-- [Toca de absolvire](https://www.absolvire.ro/toca.md): 50 lei/buc.
-- [Eșarfă personalizată](https://www.absolvire.ro/esarfa.md): 35 lei/buc.
-- [Insignă / cocardă](https://www.absolvire.ro/insigna-cocarda.md): insignă 5 lei/buc., cocardă 15 lei/buc.
+- [Robă de absolvire](https://www.absolvire.ro/vestimentatie.md) (https://www.absolvire.ro/vestimentatie#roba): din satin, negru, albastru sau vișiniu; se închiriază doar în ținuta completă (100 lei/elev) și se returnează după festivitate.
+- [Toca de absolvire](https://www.absolvire.ro/toca.md) (https://www.absolvire.ro/toca): 50 lei/buc.; negru, albastru sau vișiniu, panglică în 12 culori asortată eșarfei, ciucure cu medalionul anului; design comun pe capac +20 lei.
+- [Eșarfă personalizată](https://www.absolvire.ro/esarfa.md) (https://www.absolvire.ro/esarfa): 35 lei/buc.; denumirea instituției și anul promoției, imprimare albă sau neagră; 12 culori: bej, alb, roz, roșu, vișiniu, orange, galben, verde, caraibe, sky, albastru, mov.
+- [Insignă de absolvire](https://www.absolvire.ro/insigna-cocarda.md) (https://www.absolvire.ro/insigna-cocarda#insigna): 5 lei/buc.; Ø 6 cm, denumirea și sigla instituției, anul promoției.
+- [Cocardă de absolvire](https://www.absolvire.ro/insigna-cocarda.md) (https://www.absolvire.ro/insigna-cocarda#cocarda): 15 lei/buc.; insigna centrală decorată cu rozetă și panglici textile, rozeta în 13 culori.
 - [Pachete vestimentație + album](https://www.absolvire.ro/pachete.md): ofertă personalizată, fără preț public.
 
 ## Evenimente și alte produse

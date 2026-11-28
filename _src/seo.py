@@ -22,7 +22,7 @@ VEST = ("Vestimentație", "vestimentatie.html")
 
 PAGES = {
     "index": {"title": "Albume de absolvire, robe și toci | Absolvire.ro", "img": "assets/img/photo-wall.webp", "crumbs": []},
-    "albume": {"title": "Albume de absolvire: modele și prețuri | Absolvire.ro", "img": "assets/img/velvet-cover-wide.webp", "crumbs": [("Albume", "albume.html")]},
+    "albume": {"title": "Albume de absolvire: modele și prețuri | Absolvire.ro", "img": "assets/img/velvet-cover.webp", "crumbs": [("Albume", "albume.html")]},
     "vestimentatie": {"title": "Închiriere robe de absolvire, tocă și eșarfă | Absolvire.ro", "img": "assets/img/roba-visiniu-pack.webp", "crumbs": [VEST]},
     "toca": {"title": "Toca de absolvire personalizată, 50 lei | Absolvire.ro", "img": "assets/img/palarie-visiniu-pers.webp", "crumbs": [VEST, ("Toca de absolvire", "toca.html")]},
     "esarfa": {"title": "Eșarfă de absolvire personalizată | Absolvire.ro", "img": "assets/img/esarfa-alba.webp", "crumbs": [VEST, ("Eșarfă", "esarfa.html")]},

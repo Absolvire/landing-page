@@ -42,11 +42,16 @@
   <meta property="og:title" content="Închiriere robe de absolvire, tocă și eșarfă | Absolvire.ro">
   <meta property="og:description" content="Închiriere robe de absolvire negre, albastre sau vișinii, cu tocă, eșarfă personalizată, insignă sau cocardă și diplomă A4 incluse: 100 lei/elev.">
   <meta property="og:url" content="https://www.absolvire.ro/vestimentatie">
-  <meta property="og:image" content="https://www.absolvire.ro/assets/img/roba-visiniu-pack.webp">
+  <meta property="og:image" content="https://www.absolvire.ro/assets/og/vestimentatie.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ținuta de absolvire: robă, tocă și eșarfă — Absolvire.ro">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Închiriere robe de absolvire, tocă și eșarfă | Absolvire.ro">
   <meta name="twitter:description" content="Închiriere robe de absolvire negre, albastre sau vișinii, cu tocă, eșarfă personalizată, insignă sau cocardă și diplomă A4 incluse: 100 lei/elev.">
-  <meta name="twitter:image" content="https://www.absolvire.ro/assets/img/roba-visiniu-pack.webp">
+  <meta name="twitter:image" content="https://www.absolvire.ro/assets/og/vestimentatie.jpg">
+  <meta name="twitter:image:alt" content="Ținuta de absolvire: robă, tocă și eșarfă — Absolvire.ro">
   <link rel="alternate" type="text/markdown" href="vestimentatie.md" title="Versiunea Markdown">
   <meta name="theme-color" content="#6e1129">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -110,10 +115,15 @@
   },
   {
    "@type": "Product",
-   "name": "Ținuta de absolvire: robă închiriată, tocă și eșarfă",
-   "description": "Robă de absolvire închiriată, tocă, eșarfă personalizată, insignă sau cocardă și diplomă A4 inclusă.",
-   "image": "https://www.absolvire.ro/assets/img/roba-visiniu-pack.webp",
-   "url": "https://www.absolvire.ro/vestimentatie",
+   "@id": "https://www.absolvire.ro/vestimentatie#tinuta",
+   "sku": "tinuta-completa",
+   "name": "Ținuta completă de absolvire: robă închiriată, tocă, eșarfă, insignă sau cocardă și diplomă",
+   "description": "Robă de absolvire închiriată, tocă, eșarfă personalizată, insignă sau cocardă și diplomă A4 inclusă. Roba se returnează; accesoriile rămân amintire.",
+   "image": [
+    "https://www.absolvire.ro/assets/img/roba-visiniu-pack.webp",
+    "https://www.absolvire.ro/assets/img/roba-negru-pack.webp"
+   ],
+   "url": "https://www.absolvire.ro/vestimentatie#tinuta",
    "brand": {
     "@type": "Brand",
     "name": "Absolvire.ro"
@@ -124,8 +134,75 @@
     "highPrice": 110,
     "priceCurrency": "RON",
     "offerCount": 2,
-    "availability": "https://schema.org/MadeToOrder"
-   }
+    "availability": "https://schema.org/MadeToOrder",
+    "url": "https://www.absolvire.ro/vestimentatie"
+   },
+   "isRelatedTo": [
+    {
+     "@id": "https://www.absolvire.ro/vestimentatie#roba"
+    },
+    {
+     "@id": "https://www.absolvire.ro/toca#produs"
+    },
+    {
+     "@id": "https://www.absolvire.ro/esarfa#produs"
+    },
+    {
+     "@id": "https://www.absolvire.ro/insigna-cocarda#insigna"
+    },
+    {
+     "@id": "https://www.absolvire.ro/insigna-cocarda#cocarda"
+    }
+   ],
+   "category": "Vestimentație de absolvire"
+  },
+  {
+   "@type": "Product",
+   "@id": "https://www.absolvire.ro/vestimentatie#roba",
+   "sku": "roba",
+   "name": "Robă de absolvire (închiriere)",
+   "description": "Robă de absolvire din satin, în negru, albastru sau vișiniu. Se închiriază în ținuta completă (100 lei/elev, cu tocă, eșarfă, insignă și diplomă A4) și se returnează după festivitate.",
+   "image": [
+    "https://www.absolvire.ro/assets/img/roba-negru.webp",
+    "https://www.absolvire.ro/assets/img/roba-albastru.webp",
+    "https://www.absolvire.ro/assets/img/roba-visiniu.webp",
+    "https://www.absolvire.ro/assets/img/roba-visiniu-pack.webp"
+   ],
+   "url": "https://www.absolvire.ro/vestimentatie#roba",
+   "brand": {
+    "@type": "Brand",
+    "name": "Absolvire.ro"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": 100,
+    "priceCurrency": "RON",
+    "availability": "https://schema.org/LimitedAvailability",
+    "seller": {
+     "@id": "https://www.absolvire.ro/#org"
+    },
+    "url": "https://www.absolvire.ro/vestimentatie#roba",
+    "businessFunction": "http://purl.org/goodrelations/v1#LeaseOut",
+    "description": "Închiriere în ținuta completă: robă, tocă, eșarfă personalizată, insignă și diplomă A4.",
+    "priceSpecification": {
+     "@type": "UnitPriceSpecification",
+     "price": 100,
+     "priceCurrency": "RON",
+     "unitText": "elev"
+    }
+   },
+   "isRelatedTo": [
+    {
+     "@id": "https://www.absolvire.ro/vestimentatie#tinuta"
+    }
+   ],
+   "color": [
+    "Negru",
+    "Albastru",
+    "Vișiniu"
+   ],
+   "material": "Satin",
+   "category": "Vestimentație de absolvire"
   },
   {
    "@type": "FAQPage",
@@ -215,7 +292,7 @@
 <section class="section section-top">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Acasă</a><span>/</span><span aria-current="page">Vestimentație</span></nav>
-    <div class="outfit-head">
+    <div class="outfit-head" id="tinuta">
       <h1>Ținuta de absolvire: robă, tocă și eșarfă</h1>
       <p class="pill">Robă închiriată + tocă + eșarfă + insignă + <strong>diplomă A4</strong></p>
       <nav class="separate" aria-label="Produse cumpărate separat">
@@ -261,7 +338,7 @@
       </div>
 
       <form class="config-panel" data-outfit-form onsubmit="return false">
-        <fieldset class="opt">
+        <fieldset class="opt" id="roba">
           <legend><span class="step">1</span> Culoarea robei: <strong data-o-robe-name></strong></legend>
           <div class="robe-picks" data-o-robes></div>
         </fieldset>

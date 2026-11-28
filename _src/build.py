@@ -356,9 +356,20 @@ if C["contact"].get("phone"):
 AVAILABILITY = "https://schema.org/MadeToOrder"
 
 
-def offer(price, unit=None, min_qty=None):
-    o = {"@type": "Offer", "price": price, "priceCurrency": "RON", "availability": AVAILABILITY,
+def offer(price, unit=None, min_qty=None, url=None, rental=False, note=None):
+    """Oferta unui produs. rental=True: roba se închiriază (businessFunction LeaseOut), nu se vinde;
+    disponibilitatea robelor se confirmă pe cerere (LimitedAvailability), nu se fac la comandă."""
+    o = {"@type": "Offer", "price": price, "priceCurrency": "RON",
+         "availability": "https://schema.org/LimitedAvailability" if rental else AVAILABILITY,
          "seller": {"@id": f"{seo.SITE_URL}/#org"}}
+    if url:
+        o["url"] = url
+    if rental:
+        o["businessFunction"] = "http://purl.org/goodrelations/v1#LeaseOut"
+    else:
+        o["itemCondition"] = "https://schema.org/NewCondition"
+    if note:
+        o["description"] = note
     if unit:
         o["priceSpecification"] = {"@type": "UnitPriceSpecification", "price": price, "priceCurrency": "RON", "unitText": unit}
     if min_qty:
@@ -366,16 +377,45 @@ def offer(price, unit=None, min_qty=None):
     return o
 
 
-def product(name, desc, img, url, off, extra=None):
-    p = {"@type": "Product", "name": name, "description": desc, "image": f"{seo.SITE_URL}/{img}",
-         "url": absu(url), "brand": {"@type": "Brand", "name": seo.SITE_NAME}, "offers": off}
+# Identificatorii stabili ai produselor (@id în JSON-LD): aceeași adresă pe orice pagină care pomenește
+# produsul, ca motoarele de căutare și asistenții AI să-l poată referi ca entitate. Produsele cu pagină
+# proprie au #produs; cele care împart o pagină au ancoră vizibilă în pagină (vestimentatie#roba,
+# insigna-cocarda#insigna / #cocarda).
+def product_ref(page, frag="produs"):
+    return f"{absu(page)}#{frag}"
+
+
+REF = {
+    "tinuta": product_ref("vestimentatie.html", "tinuta"), "roba": product_ref("vestimentatie.html", "roba"),
+    "toca": product_ref("toca.html"), "esarfa": product_ref("esarfa.html"),
+    "insigna": product_ref("insigna-cocarda.html", "insigna"), "cocarda": product_ref("insigna-cocarda.html", "cocarda"),
+}
+
+
+def product(ref, sku, name, desc, imgs, off, extra=None):
+    """Product cu @id stabil; url = adresa la care se vede produsul (cu ancoră, dacă împarte pagina)."""
+    page = ref.split("#")[0]
+    p = {"@type": "Product", "@id": ref, "sku": sku, "name": name, "description": desc,
+         "image": [f"{seo.SITE_URL}/{i}" for i in dict.fromkeys(imgs)],
+         "url": page if ref.endswith("#produs") else ref,
+         "brand": {"@type": "Brand", "name": seo.SITE_NAME}, "offers": off}
     if extra:
         p.update(extra)
     return p
 
 
-def item_list(products):
-    return {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": p} for i, p in enumerate(products)]}
+def props(*pairs):
+    return {"additionalProperty": [{"@type": "PropertyValue", "name": k, "value": v} for k, v in pairs if v]}
+
+
+def album_product(a):
+    ref = product_ref(f"album-{a['id']}.html")
+    imgs = [a["img"]] + [x["img"] for x in a.get("options") or [] if x.get("img")]
+    return product(ref, f"album-{a['id']}", f"Album de absolvire {a['name']}",
+                   f"{a['short']} {a['size']}, {a['cover'].lower()}, {a['binding'].lower()}, {a['photos'].lower()}. Ședința foto este inclusă.",
+                   imgs, offer(a["price"], "elev", C["albumMinQty"], url=ref.split("#")[0]),
+                   dict(props(("Dimensiune", a["size"]), ("Copertă", a["cover"]), ("Pagini", a["binding"]), ("Fotografii", a["photos"])),
+                        category="Albume foto de absolvire"))
 
 
 def page_graph(page, url, meta, qa, album=None):
@@ -389,34 +429,62 @@ def page_graph(page, url, meta, qa, album=None):
             {"@type": "ListItem", "position": i + 1, "name": n, "item": absu(u)} for i, (n, u) in enumerate(crumbs)]})
     o = data["outfit"]
     s = data["singles"]
+    robe_colors = [r["name"] for r in o["robes"]]
+    scarf_colors = [x["name"] for x in o["scarves"]]
+    in_outfit = {"isRelatedTo": [{"@id": REF["tinuta"]}]}
     if page == "album" and album:
-        a = album
-        g.append(product(f"Album de absolvire {a['name']}", f"{a['short']} {a['size']}, {a['cover'].lower()}, {a['binding'].lower()}, {a['photos'].lower()}.",
-                         a["img"], url, offer(a["price"], "elev", C["albumMinQty"]),
-                         {"additionalProperty": [{"@type": "PropertyValue", "name": k, "value": v} for k, v in
-                                                 (("Dimensiune", a["size"]), ("Copertă", a["cover"]), ("Pagini", a["binding"]), ("Fotografii", a["photos"]))]}))
+        g.append(album_product(album))
     if page == "albume":
-        g.append(item_list([product(f"Album de absolvire {a['name']}", a["short"], a["img"], f"album-{a['id']}.html", offer(a["price"], "elev", C["albumMinQty"])) for a in data["albums"]]))
+        # pagina de comparație: listă de legături spre fișele albumelor (datele produsului sunt pe fiecare fișă)
+        g.append({"@type": "ItemList", "name": "Albume de absolvire", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "url": absu(f"album-{a['id']}.html"), "name": f"Album de absolvire {a['name']}"}
+            for i, a in enumerate(data["albums"])]})
     if page == "vestimentatie":
-        g.append(product("Ținuta de absolvire: robă închiriată, tocă și eșarfă", "Robă de absolvire închiriată, tocă, eșarfă personalizată, insignă sau cocardă și diplomă A4 inclusă.",
-                         "assets/img/roba-visiniu-pack.webp", url,
+        g.append(product(REF["tinuta"], "tinuta-completa", "Ținuta completă de absolvire: robă închiriată, tocă, eșarfă, insignă sau cocardă și diplomă",
+                         "Robă de absolvire închiriată, tocă, eșarfă personalizată, insignă sau cocardă și diplomă A4 inclusă. Roba se returnează; accesoriile rămân amintire.",
+                         ["assets/img/roba-visiniu-pack.webp", "assets/img/roba-negru-pack.webp"],
                          {"@type": "AggregateOffer", "lowPrice": o["basePriceInsigna"], "highPrice": o["basePriceCocarda"], "priceCurrency": "RON", "offerCount": 2,
-                          "availability": AVAILABILITY}))
+                          "availability": AVAILABILITY, "url": absu(url)},
+                         {"isRelatedTo": [{"@id": REF[k]} for k in ("roba", "toca", "esarfa", "insigna", "cocarda")],
+                          "category": "Vestimentație de absolvire"}))
+        g.append(product(REF["roba"], "roba", "Robă de absolvire (închiriere)",
+                         f"Robă de absolvire din satin, în {seo.or_list(c.lower() for c in robe_colors)}. Se închiriază în ținuta completă "
+                         f"({lei(o['basePriceInsigna'])}/elev, cu tocă, eșarfă, insignă și diplomă A4) și se returnează după festivitate.",
+                         [r["img"] for r in o["robes"]] + ["assets/img/roba-visiniu-pack.webp"],
+                         offer(o["basePriceInsigna"], "elev", url=REF["roba"], rental=True,
+                               note="Închiriere în ținuta completă: robă, tocă, eșarfă personalizată, insignă și diplomă A4."),
+                         dict(in_outfit, color=robe_colors, material="Satin", category="Vestimentație de absolvire")))
     if page == "toca":
-        g.append(product("Toca de absolvire cu bentiță și ciucure cu anul", "Toca de absolvire (pălărie cu capac pătrat); culoarea, panglica și personalizarea capacului se aleg separat.",
-                         "assets/img/palarie-visiniu.webp", url, offer(s["palarie"], "buc.")))
+        g.append(product(REF["toca"], "toca", "Toca de absolvire cu bentiță și ciucure cu anul",
+                         "Toca de absolvire (pălărie cu capac pătrat), cu panglică în culoarea eșarfei și ciucure cu medalionul anului; culoarea, panglica și personalizarea capacului se aleg separat.",
+                         [r["hat"] for r in o["robes"]] + ["assets/img/palarie-visiniu-pers.webp"],
+                         offer(s["palarie"], "buc.", url=absu(url)),
+                         dict(in_outfit, **props(("Panglică", f"{len(scarf_colors)} culori, asortată eșarfei"), ("Ciucure", "Cu medalionul anului promoției"),
+                                                 ("Design comun pe capac", f"+{lei(o['capCommonDesign'])} / buc.")),
+                              color=robe_colors, category="Accesorii de absolvire")))
     if page == "esarfa":
-        g.append(product("Eșarfă de absolvire personalizată", "Eșarfă cu denumirea instituției și anul promoției, imprimare albă sau neagră după nuanță.",
-                         "assets/img/esarfa-alba.webp", url, offer(s["esarfa"], "buc.")))
+        g.append(product(REF["esarfa"], "esarfa", "Eșarfă de absolvire personalizată",
+                         "Eșarfă cu denumirea instituției și anul promoției, imprimare albă sau neagră după nuanță.",
+                         ["assets/img/esarfa-alba.webp", "assets/img/esarfa-fata.webp"],
+                         offer(s["esarfa"], "buc.", url=absu(url)),
+                         dict(in_outfit, **props(("Personalizare", "Denumirea instituției și anul promoției"), ("Imprimare", "Albă sau neagră, după nuanță")),
+                              color=scarf_colors, category="Accesorii de absolvire")))
     if page == "insigna-cocarda":
-        g.append(item_list([
-            product("Insignă de absolvire personalizată, Ø 6 cm", "Denumirea și sigla instituției, anul promoției.", o["insignaImg"], url, offer(s["insigna"], "buc.")),
-            product("Cocardă de absolvire", "Insignă centrală decorată cu rozetă și panglici textile.", "assets/img/cocarda-visiniu.webp", url, offer(s["cocarda"], "buc.")),
-        ]))
+        g.append(product(REF["insigna"], "insigna", "Insignă de absolvire personalizată, Ø 6 cm", "Insignă cu denumirea și sigla instituției și anul promoției.",
+                         [o["insignaImg"]], offer(s["insigna"], "buc.", url=REF["insigna"]),
+                         dict(in_outfit, **props(("Diametru", "6 cm"), ("Personalizare", "Denumirea și sigla instituției, anul promoției")),
+                              category="Accesorii de absolvire")))
+        g.append(product(REF["cocarda"], "cocarda", "Cocardă de absolvire", "Insignă centrală personalizată, decorată cu rozetă și panglici textile; culoarea rozetei se alege separat.",
+                         [f"assets/img/cocarda-{c}.webp" for c in ("visiniu", "albastru", "verde")],
+                         offer(s["cocarda"], "buc.", url=REF["cocarda"]),
+                         dict(in_outfit, **props(("Insignă centrală", "Denumirea și sigla instituției, anul promoției")),
+                              color=scarf_colors + [x["name"] for x in o["extraRosettes"]], category="Accesorii de absolvire")))
     if page in ("premiere", "parade", "foto-video"):
         key = {"premiere": "awards", "parade": "parade", "foto-video": "idPhotos"}[page]
         img = {"premiere": "assets/img/diploma-a4.webp", "parade": "assets/img/photo-wall-2.webp", "foto-video": "assets/img/photo-wall.webp"}[page]
-        g.append(item_list([product(x["name"], x["name"], img, url, offer(x["price"], x["unit"])) for x in data[key]]))
+        g.append({"@type": "ItemList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "item": product(product_ref(url, x["id"]), x["id"], x["name"], x["name"], [img], offer(x["price"], x["unit"], url=absu(url)))}
+            for i, x in enumerate(data[key])]})
     if page in ("festivitati", "banchete", "foto-video"):
         key = "banquetServices" if page == "banchete" else "festivalServices"
         items = data[key] if page != "foto-video" else [x for x in data[key] if x["id"] in ("foto-fest", "video-fest")]
@@ -444,8 +512,23 @@ BASE_SCRIPT = ('<script>(function(){var p=location.pathname.split("/"),b=documen
                'document.head.appendChild(b)})();</script>')
 
 
+# Imaginile de share (Facebook, WhatsApp, LinkedIn, X): câte un JPG 1200 × 630 pentru fiecare pagină,
+# generat de scripts/og_images.py în assets/og/<pagină>.jpg. Dacă lipsește, rămâne imaginea din seo.PAGES.
+OG_DIR = "assets/og"
+OG_SIZE = (1200, 630)
+
+
+def share_image(url, meta):
+    card = f"{OG_DIR}/{pathlib.Path(url).stem}.jpg"
+    return (card, True) if (ROOT / card).is_file() else (meta["img"], False)
+
+
 def seo_head(page_key, url, meta, title, desc, robots_noindex):
-    img = f"{seo.SITE_URL}/{meta['img']}"
+    img_path, is_card = share_image(url, meta)
+    img = f"{seo.SITE_URL}/{img_path}"
+    # albumele au în H1 eticheta „Album de absolvire”; numele modelului e ultimul element din breadcrumb
+    name = f"Album de absolvire {meta['crumbs'][-1][0]}" if page_key == "album" else (meta.get("h") or title)
+    img_alt = name if seo.SITE_NAME in name else f"{name} — {seo.SITE_NAME}"
     # 404.html poate fi afișată la orice adresă (și în subfoldere): <base> spre rădăcina site-ului,
     # calculată în browser — pe github.io e /<depozit>/, pe domeniul propriu e /.
     tags = [BASE_SCRIPT] if meta.get("base") else []
@@ -459,10 +542,18 @@ def seo_head(page_key, url, meta, title, desc, robots_noindex):
         f'<meta property="og:description" content="{e(desc)}">',
         f'<meta property="og:url" content="{e(absu(url))}">',
         f'<meta property="og:image" content="{e(img)}">',
+    ]
+    if is_card:
+        tags += [f'<meta property="og:image:type" content="image/jpeg">',
+                 f'<meta property="og:image:width" content="{OG_SIZE[0]}">',
+                 f'<meta property="og:image:height" content="{OG_SIZE[1]}">']
+    tags += [
+        f'<meta property="og:image:alt" content="{e(img_alt)}">',
         f'<meta name="twitter:card" content="summary_large_image">',
         f'<meta name="twitter:title" content="{e(title)}">',
         f'<meta name="twitter:description" content="{e(desc)}">',
         f'<meta name="twitter:image" content="{e(img)}">',
+        f'<meta name="twitter:image:alt" content="{e(img_alt)}">',
     ]
     if not robots_noindex and not meta.get("unlisted"):
         tags.append(f'<link rel="alternate" type="text/markdown" href="{e(md_name(url))}" title="Versiunea Markdown">')
@@ -542,7 +633,8 @@ def render(front, body, values, page_name, album=None):
     h1 = re.search(r"<h1[^>]*>(.*?)</h1>", body, re.S)
     if h1:  # H1 cu etichetă (<span class="eyebrow">) → numele serviciului e eticheta, nu sloganul
         h1 = re.search(r'<span class="eyebrow">(.*?)</span>', h1.group(1), re.S) or h1
-    smeta = dict(smeta, h=re.sub(r"<[^>]+>", "", h1.group(1)).strip() if h1 else title)
+    h_text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", re.sub(r"<br\s*/?>", " ", h1.group(1)))).strip() if h1 else ""
+    smeta = dict(smeta, h=h_text or title)
 
     values = dict(values)
     values.setdefault("album", "")
@@ -676,15 +768,17 @@ llms = [
     f"Prețuri per elev pentru minimum {C['albumMinQty']} albume contra cost, cu ședința foto inclusă; sub prag, ofertă personalizată. De la {C['albumBonusMinQty']} albume plătite, 1 album gratuit pentru diriginte.",
 ]
 for a in data["albums"]:
-    llms.append(f"- [{a['name']}]({mdu('album-' + a['id'] + '.html')}): {lei(a['price'])}/elev — {a['size']}, {a['cover'].lower()}, {a['binding'].lower()}, {a['photos'].lower()}.")
+    llms.append(f"- [Album de absolvire {a['name']}]({mdu('album-' + a['id'] + '.html')}) ({absu('album-' + a['id'] + '.html')}): {lei(a['price'])}/elev — {a['size']}, {a['cover'].lower()}, {a['binding'].lower()}, {a['photos'].lower()}.")
 llms += [
     f"- [Comparație modele]({mdu('albume.html')})",
     "",
     "## Vestimentație",
     f"- [Ținuta completă]({mdu('vestimentatie.html')}): robă închiriată + tocă + eșarfă + insignă + diplomă A4, {lei(o['basePriceInsigna'])}/elev; cu cocardă {lei(o['basePriceCocarda'])}. Design comun pe capac +{lei(o['capCommonDesign'])}. De la {C['outfitBonusMinQty']} pachete plătite, 1 pachet gratuit pentru diriginte.",
-    f"- [Toca de absolvire]({mdu('toca.html')}): {lei(s['palarie'])}/buc.",
-    f"- [Eșarfă personalizată]({mdu('esarfa.html')}): {lei(s['esarfa'])}/buc.",
-    f"- [Insignă / cocardă]({mdu('insigna-cocarda.html')}): insignă {lei(s['insigna'])}/buc., cocardă {lei(s['cocarda'])}/buc.",
+    f"- [Robă de absolvire]({mdu('vestimentatie.html')}) ({REF['roba']}): din satin, {seo.or_list(r['name'].lower() for r in o['robes'])}; se închiriază doar în ținuta completă ({lei(o['basePriceInsigna'])}/elev) și se returnează după festivitate.",
+    f"- [Toca de absolvire]({mdu('toca.html')}) ({absu('toca.html')}): {lei(s['palarie'])}/buc.; {seo.or_list(r['name'].lower() for r in o['robes'])}, panglică în {len(o['scarves'])} culori asortată eșarfei, ciucure cu medalionul anului; design comun pe capac +{lei(o['capCommonDesign'])}.",
+    f"- [Eșarfă personalizată]({mdu('esarfa.html')}) ({absu('esarfa.html')}): {lei(s['esarfa'])}/buc.; denumirea instituției și anul promoției, imprimare albă sau neagră; {len(o['scarves'])} culori: " + ", ".join(x['name'].lower() for x in o['scarves']) + ".",
+    f"- [Insignă de absolvire]({mdu('insigna-cocarda.html')}) ({REF['insigna']}): {lei(s['insigna'])}/buc.; Ø 6 cm, denumirea și sigla instituției, anul promoției.",
+    f"- [Cocardă de absolvire]({mdu('insigna-cocarda.html')}) ({REF['cocarda']}): {lei(s['cocarda'])}/buc.; insigna centrală decorată cu rozetă și panglici textile, rozeta în {len(o['scarves']) + len(o['extraRosettes'])} culori.",
     f"- [Pachete vestimentație + album]({mdu('pachete.html')}): ofertă personalizată, fără preț public.",
     "",
     "## Evenimente și alte produse",
