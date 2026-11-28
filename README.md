@@ -64,6 +64,7 @@ un link intern are „.html”.
 - `cocarda-<culoare>.webp`: fotografia reală a cocardei, cu rozeta recolorată pentru fiecare culoare din paletă și cu insigna reală (din prototipul `coduri html`) în centru.
 - Eșarfa din previzualizare este fotografia reală a eșarfei albe, colorată prin mască CSS.
 - **Imagini responsive**: imaginile mari din pagini au variante `<nume>-480.webp`, `<nume>-800.webp` și, pentru cele de peste 1.330 px, `<nume>-1200.webp`, iar build-ul le pune în `srcset` / `sizes` (lățimile afișate sunt în `_src/image_sizes.json`). După ce adaugi sau schimbi o imagine mare într-o pagină, rulează `python3 _src/build.py`, apoi `python3 scripts/responsive_images.py` (are nevoie de `cwebp` și Google Chrome), apoi din nou `python3 _src/build.py`. `check_assets.py` oprește publicarea dacă rămân variante nefolosite.
+- **Miniaturi**: imaginile afișate în butoanele de alegere (galeria și mostrele albumelor, robele și tocile din butoanele de culoare, cocardele, insigna, laurii de pe eșarfă, „Ce include ținuta”) au o variantă `<nume>-240.webp`; `app.js` o folosește prin `small()`, iar șabloanele o scriu direct. Pentru o robă, o culoare de cocardă sau un album nou rulează `python3 scripts/responsive_images.py --no-measure`; `check_assets.py` oprește publicarea dacă lipsește o miniatură.
 - **Fonturi**: Inter, Playfair Display și Manrope sunt găzduite local în `assets/fonts/` (licență OFL), reduse la caracterele folosite pe site, cu declarațiile `@font-face` la începutul `style.css`. Fără cereri către Google Fonts.
 
 ## Performanță și accesibilitate (Lighthouse)
@@ -72,10 +73,12 @@ Toate paginile sunt verificate cu Lighthouse pe mobil și desktop (performanță
 - fonturi locale preîncărcate, fără CSS extern care blochează afișarea;
 - imagini responsive, cu `width`/`height` pe fiecare `<img>` (fără salturi de pagină) și `fetchpriority="high"` pe imaginea principală;
 - conținutul de catalog e scris în HTML de build, iar `app.js` nu îl mai re-randează la încărcare;
+- studioul fiecărui album (galeria de miniaturi, legenda, opțiunile de copertă, estimarea) e scris în HTML de build în starea inițială (`studio()` din `_src/build.py`), ca pagina să nu se rearanjeze când rulează scriptul; dacă schimbi `initStudio()` din `app.js`, păstrează-le la fel;
 - auriul pentru text e `--gold-text` (contrast ≥ 4.5:1); `--gold` rămâne pentru linii și borduri;
 - butoanele doar cu pictogramă au nume accesibil, zonele de atingere au minimum 24 × 24 px, titlurile respectă ordinea h1 → h2 → h3;
 - CSS-ul din pagină conține doar regulile folosite de pagină sau de `app.js` (`_src/minify.py`), iar JavaScript-ul vine într-un singur fișier micșorat;
-- Google Tag Manager se încarcă după afișarea paginii sau la prima interacțiune (`_src/partials/layout.html`), nu în timpul încărcării.
+- Google Tag Manager se încarcă la prima interacțiune sau la 3,5 s după încărcarea paginii (`_src/partials/layout.html`), nu în timpul încărcării: altfel concurează cu imaginea principală și intră în „Total Blocking Time”;
+- butoanele de alegere afișează miniaturi de 240 px, nu imaginile mari.
 
 Ce nu se poate rezolva din cod: GitHub Pages trimite toate fișierele cu `Cache-Control: max-age=600` (10 minute), deci Lighthouse semnalează „Use efficient cache lifetimes”. Pentru un cache mai lung e nevoie de un CDN în față (de exemplu Cloudflare, cu o regulă de cache pentru `/assets/`) și de nume de fișiere versionate.
 

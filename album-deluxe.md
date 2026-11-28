@@ -7,6 +7,8 @@ Actualizat: 2026-11-29
 
 ![Album Deluxe — Coperta](https://www.absolvire.ro/assets/img/deluxe-negru.webp)
 
+Culoarea copertei: Negru
+
 Catifea în cinci nuanțe, cu anul promoției imprimat auriu.
 
 - **Dimensiune:** A4

@@ -7,6 +7,8 @@ Actualizat: 2026-11-29
 
 ![Album Velvet — Coperta](https://www.absolvire.ro/assets/img/velvet-cover.webp)
 
+Previzualizare orientativă pe fotografia reală a albumului: culoarea catifelei negru, culoarea funditei smarald. Nuanța finală se confirmă pe mostra de material.
+
 Catifea elegantă, disponibilă în mai multe culori, cu fundă din satin.
 
 - **Dimensiune:** 20 × 20 cm

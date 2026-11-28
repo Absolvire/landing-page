@@ -16,8 +16,10 @@
     } catch (e) {}
     gtag('js', new Date());
     dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
-    /* GTM se încarcă după afișarea paginii (sau la prima interacțiune), ca să nu întârzie încărcarea.
-       Evenimentele puse până atunci în dataLayer sunt trimise la încărcare. */
+    /* GTM (≈180 KB) se încarcă la prima interacțiune sau la 3,5 s după încărcarea paginii, nu imediat după:
+       pe o conexiune rapidă ar porni încă din timpul afișării și ar concura cu imaginea principală, iar
+       execuția lui ar intra în „Total Blocking Time”. Evenimentele puse până atunci în dataLayer sunt
+       trimise la încărcare; se pierd doar vizitele închise în primele secunde fără nicio atingere sau derulare. */
     (function () {
       var done = false, evs = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
       function load() {
@@ -28,7 +30,7 @@
         document.head.appendChild(s);
       }
       evs.forEach(function (e) { addEventListener(e, load, {capture: true, passive: true, once: true}); });
-      addEventListener('load', function () { (window.requestIdleCallback || function (f) { setTimeout(f, 1); })(load, {timeout: 2500}); });
+      addEventListener('load', function () { setTimeout(load, 3500); });
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -251,8 +253,8 @@
           <img data-studio-img src="assets/img/velvet-cover.webp" alt="Album Velvet — Coperta" fetchpriority="high" srcset="assets/img/velvet-cover-480.webp 480w, assets/img/velvet-cover-800.webp 800w, assets/img/velvet-cover.webp 900w" sizes="(max-width: 760px) 78vw, 518px" width="900" height="900">
           <span class="stage-badge" data-studio-badge hidden></span>
         </div>
-        <div class="studio-thumbs" data-studio-thumbs aria-label="Galeria modelului"></div>
-        <p class="stage-caption" data-studio-caption></p>
+        <div class="studio-thumbs" data-studio-thumbs aria-label="Galeria modelului"><button type="button" class="is-on" data-view="-1" aria-label="Coperta"><img src="assets/img/velvet-cover-240.webp" alt="" loading="lazy" fetchpriority="low" width="240" height="240"></button><button type="button" class="" data-view="0" aria-label="Introducere — liceul și clasa"><img src="assets/img/velvet-int-1-240.webp" alt="" loading="lazy" fetchpriority="low" width="240" height="131"></button><button type="button" class="" data-view="1" aria-label="Dirigintele și mulțumirile clasei"><img src="assets/img/velvet-int-2-240.webp" alt="" loading="lazy" fetchpriority="low" width="240" height="131"></button><button type="button" class="" data-view="2" aria-label="Paginile elevilor — o pagină / elev"><img src="assets/img/velvet-int-3-240.webp" alt="" loading="lazy" fetchpriority="low" width="240" height="131"></button><button type="button" class="" data-view="3" aria-label="Încheiere — fotografii de grup"><img src="assets/img/velvet-int-4-240.webp" alt="" loading="lazy" fetchpriority="low" width="240" height="131"></button></div>
+        <p class="stage-caption" data-studio-caption>Previzualizare orientativă pe fotografia reală a albumului: culoarea catifelei negru, culoarea funditei smarald. Nuanța finală se confirmă pe mostra de material.</p>
       </div>
       <div class="studio-panel">
         <h1 class="studio-title"><span class="eyebrow">Album de absolvire</span><span class="sr">&nbsp;</span>Velvet <span class="studio-tag">200 lei / elev</span></h1>
@@ -265,12 +267,12 @@
         </dl>
 
         <fieldset class="opt" data-studio-opt1>
-          <legend><span class="step">1</span> <span data-opt1-label></span>: <strong data-opt1-name></strong></legend>
-          <div class="swatches" data-opt1-list></div>
+          <legend><span class="step">1</span> <span data-opt1-label>Culoarea catifelei</span>: <strong data-opt1-name>Negru</strong></legend>
+          <div class="swatches" data-opt1-list><button type="button" class="sw is-on" style="--sw:#151515" data-sw="opt1" data-id="negru" aria-pressed="true" title="Negru"><span class="sw-chip"></span><span class="sw-name">Negru</span></button><button type="button" class="sw" style="--sw:#7aa3d6" data-sw="opt1" data-id="bleu" aria-pressed="false" title="Bleu"><span class="sw-chip"></span><span class="sw-name">Bleu</span></button><button type="button" class="sw" style="--sw:#1f3a93" data-sw="opt1" data-id="albastru" aria-pressed="false" title="Albastru"><span class="sw-chip"></span><span class="sw-name">Albastru</span></button><button type="button" class="sw" style="--sw:#8fa2ad" data-sw="opt1" data-id="gri" aria-pressed="false" title="Gri albăstrui"><span class="sw-chip"></span><span class="sw-name">Gri albăstrui</span></button><button type="button" class="sw" style="--sw:#c1a6dc" data-sw="opt1" data-id="lila" aria-pressed="false" title="Lila"><span class="sw-chip"></span><span class="sw-name">Lila</span></button><button type="button" class="sw" style="--sw:#6a3d93" data-sw="opt1" data-id="mov" aria-pressed="false" title="Mov"><span class="sw-chip"></span><span class="sw-name">Mov</span></button><button type="button" class="sw" style="--sw:#b0266e" data-sw="opt1" data-id="ciclam" aria-pressed="false" title="Ciclam"><span class="sw-chip"></span><span class="sw-name">Ciclam</span></button><button type="button" class="sw" style="--sw:#6c1532" data-sw="opt1" data-id="visiniu" aria-pressed="false" title="Vișiniu"><span class="sw-chip"></span><span class="sw-name">Vișiniu</span></button><button type="button" class="sw" style="--sw:#0f6e5f" data-sw="opt1" data-id="smarald" aria-pressed="false" title="Smarald"><span class="sw-chip"></span><span class="sw-name">Smarald</span></button></div>
         </fieldset>
         <fieldset class="opt" data-studio-opt2>
-          <legend><span class="step">2</span> <span data-opt2-label></span>: <strong data-opt2-name></strong></legend>
-          <div class="swatches" data-opt2-list></div>
+          <legend><span class="step">2</span> <span data-opt2-label>Culoarea funditei</span>: <strong data-opt2-name>Smarald</strong></legend>
+          <div class="swatches" data-opt2-list><button type="button" class="sw is-on" style="--sw:#0f6e5f" data-sw="opt2" data-id="smarald" aria-pressed="true" title="Smarald"><span class="sw-chip"></span><span class="sw-name">Smarald</span></button><button type="button" class="sw" style="--sw:#6c1532" data-sw="opt2" data-id="visiniu" aria-pressed="false" title="Vișiniu"><span class="sw-chip"></span><span class="sw-name">Vișiniu</span></button><button type="button" class="sw" style="--sw:#e8d6b0" data-sw="opt2" data-id="bej" aria-pressed="false" title="Bej"><span class="sw-chip"></span><span class="sw-name">Bej</span></button><button type="button" class="sw" style="--sw:#f7f5f0" data-sw="opt2" data-id="alb" aria-pressed="false" title="Alb"><span class="sw-chip"></span><span class="sw-name">Alb</span></button><button type="button" class="sw" style="--sw:#1f3a93" data-sw="opt2" data-id="albastru" aria-pressed="false" title="Albastru"><span class="sw-chip"></span><span class="sw-name">Albastru</span></button></div>
         </fieldset>
 
         <fieldset class="opt">
@@ -283,7 +285,7 @@
               <span class="stepper"><button type="button" data-step="-1" aria-label="Mai puțin">−</button><input type="number" min="1" value="25" data-album-qty inputmode="numeric"><button type="button" data-step="1" aria-label="Mai mult">+</button></span>
             </label>
           </div>
-          <div class="estimate" data-album-estimate aria-live="polite"></div>
+          <div class="estimate" data-album-estimate aria-live="polite"><div class="est-row"><span>25 albume × 200 lei</span><b>5.000 lei</b></div><p class="micro">Valoare estimată, cu ședința foto aferentă modelului inclusă.</p><div class="pb-bonus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-4-6-1s6 1 6 1Zm0 0c2-4 6-4 6-1s-6 1-6 1Z"/></svg><div><b>Bonus: 1 album pentru diriginte</b><small>25 albume plătite + 1 album gratuit</small></div><span>0 lei</span></div></div>
         </fieldset>
 
         <button class="btn btn-primary btn-block" type="button" data-album-add>Adaugă în cerere <span aria-hidden="true">→</span></button>

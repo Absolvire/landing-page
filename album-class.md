@@ -7,6 +7,8 @@ Actualizat: 2026-11-29
 
 ![Album Class — Coperta](https://www.absolvire.ro/assets/img/class-cover.webp)
 
+Design copertă printată: Cu fotografia clasei
+
 Copertă personalizată cu fotografia clasei și designul vostru.
 
 - **Dimensiune:** 20 × 20 cm

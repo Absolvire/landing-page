@@ -7,6 +7,8 @@ Actualizat: 2026-11-29
 
 ![Album Economy — Coperta](https://www.absolvire.ro/assets/img/economy-cover.webp)
 
+Model cu aspect unic — se prezintă produsul exact.
+
 Revista clasei: format A4, ușor de răsfoit, la cel mai bun preț.
 
 - **Dimensiune:** A4

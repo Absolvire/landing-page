@@ -16,8 +16,10 @@
     } catch (e) {}
     gtag('js', new Date());
     dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
-    /* GTM se încarcă după afișarea paginii (sau la prima interacțiune), ca să nu întârzie încărcarea.
-       Evenimentele puse până atunci în dataLayer sunt trimise la încărcare. */
+    /* GTM (≈180 KB) se încarcă la prima interacțiune sau la 3,5 s după încărcarea paginii, nu imediat după:
+       pe o conexiune rapidă ar porni încă din timpul afișării și ar concura cu imaginea principală, iar
+       execuția lui ar intra în „Total Blocking Time”. Evenimentele puse până atunci în dataLayer sunt
+       trimise la încărcare; se pierd doar vizitele închise în primele secunde fără nicio atingere sau derulare. */
     (function () {
       var done = false, evs = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
       function load() {
@@ -28,7 +30,7 @@
         document.head.appendChild(s);
       }
       evs.forEach(function (e) { addEventListener(e, load, {capture: true, passive: true, once: true}); });
-      addEventListener('load', function () { (window.requestIdleCallback || function (f) { setTimeout(f, 1); })(load, {timeout: 2500}); });
+      addEventListener('load', function () { setTimeout(load, 3500); });
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -152,7 +154,7 @@
     <div class="request" data-cart-page>
       <div data-cart-view class="request-grid is-empty">
         <div>
-          <div data-cart-items><div class="cart-empty card"><img src="assets/img/lauri.webp" alt="" width="500" height="407"><h2>Cererea ta este goală.</h2><p>Adaugă albume, vestimentație sau servicii — selecțiile se păstrează în acest browser, fără cont.</p><div class="btn-row center"><a class="btn btn-primary" href="albume">Vezi albumele</a><a class="btn btn-outline" href="vestimentatie">Configurează vestimentația</a></div></div></div>
+          <div data-cart-items><div class="cart-empty card"><img src="assets/img/lauri-240.webp" alt="" width="240" height="196"><h2>Cererea ta este goală.</h2><p>Adaugă albume, vestimentație sau servicii — selecțiile se păstrează în acest browser, fără cont.</p><div class="btn-row center"><a class="btn btn-primary" href="albume">Vezi albumele</a><a class="btn btn-outline" href="vestimentatie">Configurează vestimentația</a></div></div></div>
         </div>
         <aside class="request-side" hidden>
           <div class="cart-summary" data-cart-summary></div>

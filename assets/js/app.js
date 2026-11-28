@@ -16,9 +16,10 @@
     img.removeAttribute("srcset"); img.removeAttribute("sizes");
     img.src = src;
   };
-  // Varianta mică (480 px) a unei imagini de album, pentru miniaturi; scripts/responsive_images.py o
-  // generează pentru toate imaginile albumelor, iar scripts/check_assets.py verifică existența ei.
-  const small = (src) => String(src).replace(/\.webp$/, "-480.webp");
+  // Miniatura (240 px) unei imagini: miniaturile albumelor, robele, tocile și cocardele din butoanele de alegere
+  // se afișează la 50–100 px, deci nu descarcă imaginea mare. scripts/responsive_images.py generează
+  // <nume>-240.webp pentru toate aceste imagini (thumb_images), iar scripts/check_assets.py verifică existența lor.
+  const small = (src) => String(src).replace(/\.webp$/, "-240.webp");
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const clampInt = (v, min) => Math.max(min, parseInt(v, 10) || 0);
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -74,7 +75,7 @@
     const hasImg = !o.hex && o.img;
     const code = o.code && o.code !== "—" ? o.code : "";
     return `<button type="button" class="sw${hasImg ? " has-img" : ""}${selected ? " is-on" : ""}" ${bg} data-sw="${esc(group)}" data-id="${esc(o.id)}" aria-pressed="${selected}" title="${esc(o.name)}${code ? " · cod " + esc(code) : ""}">
-      <span class="sw-chip">${hasImg ? `<img src="${esc(o.img)}" alt="">` : ""}</span><span class="sw-name">${esc(o.name)}${code ? `<small>cod ${esc(code)}</small>` : ""}</span></button>`;
+      <span class="sw-chip">${hasImg ? `<img src="${esc(small(o.img))}" alt="" fetchpriority="low">` : ""}</span><span class="sw-name">${esc(o.name)}${code ? `<small>cod ${esc(code)}</small>` : ""}</span></button>`;
   }
   function markSwatches(root, group, id) {
     $$(`[data-sw='${group}']`, root).forEach((b) => { const on = b.dataset.id === id; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", String(on)); });
@@ -338,8 +339,10 @@
     const f1 = $("[data-studio-opt1]"), f2 = $("[data-studio-opt2]");
     f1.hidden = !m.options.length;
     f2.hidden = !(m.options2 && m.options2.length);
-    if (!f1.hidden) { $("[data-opt1-label]").textContent = m.optionLabel; $("[data-opt1-list]").innerHTML = m.options.map((o) => swatchHtml(o, false, "opt1")).join(""); }
-    if (!f2.hidden) { $("[data-opt2-label]").textContent = m.option2Label; $("[data-opt2-list]").innerHTML = m.options2.map((o) => swatchHtml(o, false, "opt2")).join(""); }
+    // Opțiunile, galeria și legenda vin deja în HTML de la build (_src/build.py: studio()), în starea inițială;
+    // render() le actualizează la fiecare alegere.
+    if (!f1.hidden) { $("[data-opt1-label]").textContent = m.optionLabel; if (!prerendered($("[data-opt1-list]"))) $("[data-opt1-list]").innerHTML = m.options.map((o) => swatchHtml(o, false, "opt1")).join(""); }
+    if (!f2.hidden) { $("[data-opt2-label]").textContent = m.option2Label; if (!prerendered($("[data-opt2-list]"))) $("[data-opt2-list]").innerHTML = m.options2.map((o) => swatchHtml(o, false, "opt2")).join(""); }
     $("[data-qty-step]").textContent = 1 + (!f1.hidden) + (!f2.hidden);
     if (!prerendered($("[data-interior]"))) $("[data-interior]").innerHTML = m.interior.map((it, i) => `<li><button type="button" data-view="${i}"><img src="${esc(small(it.img))}" alt="${esc(m.name)} — ${esc(it.title)}" loading="lazy"></button><span>${esc(it.title)}</span></li>`).join("");
     promoLines($("[data-album-promos]"), liveCampaigns.filter((c) => (c.albums || []).includes(m.id)));
@@ -355,7 +358,7 @@
       if (st.opt2) { $("[data-opt2-name]").textContent = st.opt2.name; markSwatches(root, "opt2", st.opt2.id); }
       const coverImg = (st.opt1 && st.opt1.img) || m.img;
       const thumbs = [{ img: coverImg, title: "Coperta" }].concat(m.interior);
-      $("[data-studio-thumbs]").innerHTML = thumbs.map((t, i) => `<button type="button" class="${i - 1 === st.view ? "is-on" : ""}" data-view="${i - 1}" aria-label="${esc(t.title)}"><img src="${esc(small(t.img))}" alt="" loading="lazy">${i === 0 ? layersHtml() : ""}</button>`).join("");
+      $("[data-studio-thumbs]").innerHTML = thumbs.map((t, i) => `<button type="button" class="${i - 1 === st.view ? "is-on" : ""}" data-view="${i - 1}" aria-label="${esc(t.title)}"><img src="${esc(small(t.img))}" alt="" loading="lazy" fetchpriority="low">${i === 0 ? layersHtml() : ""}</button>`).join("");
       const cur = st.view < 0 ? { img: coverImg, title: "Coperta" } : m.interior[st.view];
       const stage = $("[data-studio-img]");
       setSrc(stage, cur.img); stage.alt = `Album ${m.name} — ${cur.title}`;
@@ -417,7 +420,7 @@
     if (!root) return;
     const st = { robe: O.robes.find((r) => r.id === "visiniu") || O.robes[0], scarf: scarfById("bej") || O.scarves[0], badge: "insigna", rosette: null, rosetteManual: false, cap: "none", diploma: "a4" };
     const yearIn = $("[data-o-year]"); yearIn.value = C.promoYear;
-    $("[data-o-robes]").innerHTML = O.robes.map((r) => `<button type="button" class="robe-pick" data-robe="${esc(r.id)}" aria-pressed="false"><img src="${esc(r.img)}" alt="" loading="lazy"><span>${esc(r.name)}</span></button>`).join("");
+    $("[data-o-robes]").innerHTML = O.robes.map((r) => `<button type="button" class="robe-pick" data-robe="${esc(r.id)}" aria-pressed="false"><img src="${esc(small(r.img))}" alt="" loading="lazy"><span>${esc(r.name)}</span></button>`).join("");
     $("[data-o-scarves]").innerHTML = O.scarves.map((s) => swatchHtml(s, false, "scarf")).join("");
     $("[data-o-rosettes]").innerHTML = rosettes.map((s) => swatchHtml(s, false, "rosette")).join("");
 
@@ -436,19 +439,19 @@
       $("[data-o-rosette]").hidden = st.badge !== "cocarda";
       $("[data-o-rosette-name]").textContent = st.rosette.name;
       $("[data-o-rosette-rec]").textContent = st.rosette.id === rec.id ? "recomandat" : `recomandat: ${rec.name}`;
-      setSrc($("[data-o-cocarda-thumb]"), cocardaImg(st.rosette.id));
+      setSrc($("[data-o-cocarda-thumb]"), small(cocardaImg(st.rosette.id)));
 
       setSrc($("[data-o-robe]"), st.robe.img);
       setSrc($("[data-o-hat]"), st.cap === "none" ? st.robe.hat : st.robe.hatPers);
       paintBand($("[data-o-band]"), st.robe, st.scarf.hex);
-      $$("[data-o-cap-thumb]", root).forEach((img) => (setSrc(img, img.dataset.oCapThumb === "plain" ? st.robe.hat : st.robe.hatPers)));
+      $$("[data-o-cap-thumb]", root).forEach((img) => (setSrc(img, small(img.dataset.oCapThumb === "plain" ? st.robe.hat : st.robe.hatPers))));
       $("[data-o-cap-name]").textContent = { none: "fără personalizare", common: "design comun", individual: "design individual" }[st.cap];
       $("[data-o-cap-common]").hidden = st.cap !== "common";
       $("[data-o-cap-individual]").hidden = st.cap !== "individual";
       paintStole(root, st.scarf, $("[data-o-inst]").value.trim(), yearOf(yearIn));
       const badge = $("[data-o-badge]");
       badge.classList.toggle("is-cocarda", st.badge === "cocarda");
-      setSrc($("img", badge), st.badge === "cocarda" ? cocardaImg(st.rosette.id) : O.insignaImg);
+      setSrc($("img", badge), small(st.badge === "cocarda" ? cocardaImg(st.rosette.id) : O.insignaImg));
 
       const qty = clampInt($("[data-o-qty]").value, 1);
       const base = st.badge === "cocarda" ? O.basePriceCocarda : O.basePriceInsigna;
@@ -511,7 +514,7 @@
     if (!root) return;
     const st = { color: O.robes.find((r) => r.id === "visiniu") || O.robes[0], ribbon: scarfById("bej") || O.scarves[0], cap: "none" };
     const yearIn = $("[data-h-year]"); yearIn.value = C.promoYear;
-    $("[data-h-colors]").innerHTML = O.robes.map((r) => `<button type="button" class="robe-pick" data-hcolor="${esc(r.id)}" aria-pressed="false"><img src="${esc(r.hat)}" alt="" loading="lazy"><span>${esc(r.name)}</span></button>`).join("");
+    $("[data-h-colors]").innerHTML = O.robes.map((r) => `<button type="button" class="robe-pick" data-hcolor="${esc(r.id)}" aria-pressed="false"><img src="${esc(small(r.hat))}" alt="" loading="lazy"><span>${esc(r.name)}</span></button>`).join("");
     $("[data-h-ribbons]").innerHTML = O.scarves.map((s) => swatchHtml(s, false, "ribbon")).join("");
     function render() {
       $$("[data-hcolor]", root).forEach((b) => { const on = b.dataset.hcolor === st.color.id; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", String(on)); });
@@ -572,7 +575,7 @@
     const tips = $("[data-print-tips]");
     if (tips) tips.innerHTML = ["bej", "visiniu"].map(scarfById).filter(Boolean).map((s) => `
       <figure class="tip${s.print === "alb" ? " print-white" : ""}" style="--stole:${esc(s.hex)}">
-        <div class="tip-cloth"><span class="stole-print"><svg viewBox="0 0 64 40" class="stole-cap"><path d="M32 2 2 14l30 12 30-12L32 2Z"/><path d="M14 19v10c0 4 8 8 18 8s18-4 18-8V19L32 26 14 19Z"/></svg><span class="stole-inst">Instituția voastră</span><span class="stole-promo">Promoția</span><span class="stole-year">${C.promoYear}</span><img class="stole-laurel" src="assets/img/lauri.webp" alt=""></span></div>
+        <div class="tip-cloth"><span class="stole-print"><svg viewBox="0 0 64 40" class="stole-cap"><path d="M32 2 2 14l30 12 30-12L32 2Z"/><path d="M14 19v10c0 4 8 8 18 8s18-4 18-8V19L32 26 14 19Z"/></svg><span class="stole-inst">Instituția voastră</span><span class="stole-promo">Promoția</span><span class="stole-year">${C.promoYear}</span><img class="stole-laurel" src="assets/img/lauri-240.webp" alt=""></span></div>
         <figcaption>${esc(s.name)} · imprimare ${printWord(s)}</figcaption>
       </figure>`).join("");
     render();
@@ -592,7 +595,7 @@
       $("[data-b-step]").textContent = isC ? 3 : 2;
       $("[data-b-step2]").textContent = isC ? 4 : 3;
       $("[data-b-rosette-name]").textContent = ros.name;
-      setSrc($("[data-b-thumb]"), cocardaImg(ros.id));
+      setSrc($("[data-b-thumb]"), small(cocardaImg(ros.id)));
       const img = $("[data-b-img]");
       setSrc(img, isC ? cocardaImg(ros.id) : O.insignaImg);
       img.alt = isC ? `Cocardă cu rozetă ${ros.name.toLowerCase()}` : "Insignă personalizată";
@@ -784,7 +787,7 @@
     const box = $("[data-cart-items]"), form = $("[data-request-form]"), grid = $(".request-grid", root);
     renderCart = function () {
       if (!cart.length) {
-        if (!$(".cart-empty", box)) box.innerHTML = `<div class="cart-empty card"><img src="assets/img/lauri.webp" alt=""><h2>Cererea ta este goală.</h2><p>Adaugă albume, vestimentație sau servicii — selecțiile se păstrează în acest browser, fără cont.</p><div class="btn-row center"><a class="btn btn-primary" href="albume">Vezi albumele</a><a class="btn btn-outline" href="vestimentatie">Configurează vestimentația</a></div></div>`;
+        if (!$(".cart-empty", box)) box.innerHTML = `<div class="cart-empty card"><img src="assets/img/lauri-240.webp" alt=""><h2>Cererea ta este goală.</h2><p>Adaugă albume, vestimentație sau servicii — selecțiile se păstrează în acest browser, fără cont.</p><div class="btn-row center"><a class="btn btn-primary" href="albume">Vezi albumele</a><a class="btn btn-outline" href="vestimentatie">Configurează vestimentația</a></div></div>`;
         $(".request-side", root).hidden = true;
         grid.classList.add("is-empty");
         return;
@@ -912,7 +915,7 @@
       const recap = box.innerHTML, summary = $("[data-cart-summary]").innerHTML;
       const sent = $("[data-sent-view]");
       sent.innerHTML = `
-        <div class="sent-head card"><img src="assets/img/lauri.webp" alt=""><p class="eyebrow">Cerere înregistrată</p><h2>Mulțumim, ${esc(data.name.split(" ")[0])}!</h2>
+        <div class="sent-head card"><img src="assets/img/lauri-240.webp" alt=""><p class="eyebrow">Cerere înregistrată</p><h2>Mulțumim, ${esc(data.name.split(" ")[0])}!</h2>
         <p>Numărul cererii: <b>${number}</b></p>
         <p>${delivered ? "Echipa Absolvire.ro analizează solicitarea și revine cu oferta, disponibilitatea, programarea și livrarea." : "Cererea a fost salvată, dar notificarea nu a putut fi transmisă. Poți încerca din nou."}</p>
         ${C.submitEndpoint ? "" : `<p class="micro demo">Versiune statică: cererea este salvată în acest browser. Setează <code>submitEndpoint</code> în <code>data.js</code> pentru trimitere reală.</p>`}

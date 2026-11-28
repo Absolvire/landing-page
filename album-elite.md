@@ -7,6 +7,8 @@ Actualizat: 2026-11-29
 
 ![Album Elite — Coperta](https://www.absolvire.ro/assets/img/elite-bej.webp)
 
+Inserția marmorată: Bej (cod 21)
+
 Catifea neagră și bandă marmorată în culoarea clasei.
 
 - **Dimensiune:** 25 × 25 cm

@@ -16,8 +16,10 @@
     } catch (e) {}
     gtag('js', new Date());
     dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
-    /* GTM se încarcă după afișarea paginii (sau la prima interacțiune), ca să nu întârzie încărcarea.
-       Evenimentele puse până atunci în dataLayer sunt trimise la încărcare. */
+    /* GTM (≈180 KB) se încarcă la prima interacțiune sau la 3,5 s după încărcarea paginii, nu imediat după:
+       pe o conexiune rapidă ar porni încă din timpul afișării și ar concura cu imaginea principală, iar
+       execuția lui ar intra în „Total Blocking Time”. Evenimentele puse până atunci în dataLayer sunt
+       trimise la încărcare; se pierd doar vizitele închise în primele secunde fără nicio atingere sau derulare. */
     (function () {
       var done = false, evs = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
       function load() {
@@ -28,7 +30,7 @@
         document.head.appendChild(s);
       }
       evs.forEach(function (e) { addEventListener(e, load, {capture: true, passive: true, once: true}); });
-      addEventListener('load', function () { (window.requestIdleCallback || function (f) { setTimeout(f, 1); })(load, {timeout: 2500}); });
+      addEventListener('load', function () { setTimeout(load, 3500); });
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -315,12 +317,12 @@
       <span class="stole-inst" data-stole-inst>Instituția voastră</span>
       <span class="stole-promo">Promoția</span>
       <span class="stole-year" data-stole-year>2027</span>
-      <img class="stole-laurel" src="assets/img/lauri.webp" alt="" width="500" height="407">
+      <img class="stole-laurel" src="assets/img/lauri-240.webp" alt="" width="240" height="196">
     </div>
   </div>
 </div>
 
-            <div class="m-badge" data-o-badge aria-hidden="true"><img src="assets/img/insigna.webp" alt="" width="479" height="520"></div>
+            <div class="m-badge" data-o-badge aria-hidden="true"><img src="assets/img/insigna-240.webp" alt="" width="240" height="261"></div>
           </div>
           <figure class="m-diploma">
             <img src="assets/img/diploma-a4.webp" alt="Exemplu de diplomă A4 personalizată" width="537" height="760">
@@ -345,9 +347,9 @@
         <fieldset class="opt">
           <legend><span class="step">2</span> Personalizarea tocii: <strong data-o-cap-name></strong></legend>
           <div class="cap-picks">
-            <label class="cap-pick"><input type="radio" name="cap" value="none" checked><img data-o-cap-thumb="plain" loading="lazy" src="assets/img/palarie-visiniu.webp" alt="" srcset="assets/img/palarie-visiniu-480.webp 480w, assets/img/palarie-visiniu-800.webp 800w, assets/img/palarie-visiniu.webp 900w" sizes="(max-width: 760px) 74vw, 484px" width="900" height="638"><b>Fără personalizare</b><small>inclusă</small></label>
-            <label class="cap-pick"><input type="radio" name="cap" value="common"><img data-o-cap-thumb="pers" loading="lazy" src="assets/img/palarie-visiniu-pers.webp" alt="" srcset="assets/img/palarie-visiniu-pers-480.webp 480w, assets/img/palarie-visiniu-pers-800.webp 800w, assets/img/palarie-visiniu-pers.webp 900w" sizes="(max-width: 760px) 53vw, 345px" width="900" height="638"><b>Design comun al clasei</b><small>+20 lei / pachet</small></label>
-            <label class="cap-pick"><input type="radio" name="cap" value="individual"><img data-o-cap-thumb="pers" loading="lazy" src="assets/img/palarie-visiniu-pers.webp" alt="" srcset="assets/img/palarie-visiniu-pers-480.webp 480w, assets/img/palarie-visiniu-pers-800.webp 800w, assets/img/palarie-visiniu-pers.webp 900w" sizes="(max-width: 760px) 53vw, 345px" width="900" height="638"><b>Design individual</b><small>preț de confirmat</small></label>
+            <label class="cap-pick"><input type="radio" name="cap" value="none" checked><img data-o-cap-thumb="plain" loading="lazy" src="assets/img/palarie-visiniu-240.webp" alt="" width="240" height="171"><b>Fără personalizare</b><small>inclusă</small></label>
+            <label class="cap-pick"><input type="radio" name="cap" value="common"><img data-o-cap-thumb="pers" loading="lazy" src="assets/img/palarie-visiniu-pers-240.webp" alt="" width="240" height="171"><b>Design comun al clasei</b><small>+20 lei / pachet</small></label>
+            <label class="cap-pick"><input type="radio" name="cap" value="individual"><img data-o-cap-thumb="pers" loading="lazy" src="assets/img/palarie-visiniu-pers-240.webp" alt="" width="240" height="171"><b>Design individual</b><small>preț de confirmat</small></label>
           </div>
           <div class="cap-detail" data-o-cap-common hidden>
             <label class="check"><input type="checkbox" data-o-cap-email> <span>Voi trimite poza pe email <span class="muted">(designul comun al clasei)</span></span></label>
@@ -365,8 +367,8 @@
         <fieldset class="opt">
           <legend><span class="step">4</span> Insignă sau cocardă?</legend>
           <div class="badge-picks">
-            <label class="badge-pick"><input type="radio" name="badge" value="insigna" checked><img loading="lazy" src="assets/img/insigna.webp" alt="" width="479" height="520"><span><b>Insignă</b><small>inclusă în pachet</small></span></label>
-            <label class="badge-pick"><input type="radio" name="badge" value="cocarda"><img data-o-cocarda-thumb loading="lazy" src="assets/img/cocarda-visiniu.webp" alt="" width="520" height="866"><span><b>Cocardă</b><small>+10 lei / pachet</small></span></label>
+            <label class="badge-pick"><input type="radio" name="badge" value="insigna" checked><img loading="lazy" src="assets/img/insigna-240.webp" alt="" width="240" height="261"><span><b>Insignă</b><small>inclusă în pachet</small></span></label>
+            <label class="badge-pick"><input type="radio" name="badge" value="cocarda"><img data-o-cocarda-thumb loading="lazy" src="assets/img/cocarda-visiniu-240.webp" alt="" width="240" height="400"><span><b>Cocardă</b><small>+10 lei / pachet</small></span></label>
           </div>
           <div class="rosette" data-o-rosette hidden>
             <p>Culoarea rozetei: <strong data-o-rosette-name></strong> <span class="tag" data-o-rosette-rec></span></p>
@@ -432,11 +434,11 @@
   <div class="wrap">
     <h2 class="h3-serif">Ce include ținuta</h2>
     <ul class="kit">
-      <li><img src="assets/img/roba-visiniu-pack.webp" alt="" loading="lazy" srcset="assets/img/roba-visiniu-pack-480.webp 480w, assets/img/roba-visiniu-pack.webp 640w" sizes="(max-width: 760px) 83vw, 308px" width="640" height="585"><span>Robă închiriată</span></li>
-      <li><img src="assets/img/palarie-visiniu.webp" alt="" loading="lazy" srcset="assets/img/palarie-visiniu-480.webp 480w, assets/img/palarie-visiniu-800.webp 800w, assets/img/palarie-visiniu.webp 900w" sizes="(max-width: 760px) 74vw, 484px" width="900" height="638"><span>Tocă</span></li>
-      <li><img src="assets/img/esarfa-alba.webp" alt="" loading="lazy" width="400" height="600"><span>Eșarfă personalizată</span></li>
-      <li><img src="assets/img/cocarda-visiniu.webp" alt="" loading="lazy" width="520" height="866"><span>Insignă sau cocardă</span></li>
-      <li><img src="assets/img/diploma-a4.webp" alt="" loading="lazy" width="537" height="760"><span>Diplomă A4</span></li>
+      <li><img src="assets/img/roba-visiniu-pack-240.webp" alt="" loading="lazy" width="240" height="220"><span>Robă închiriată</span></li>
+      <li><img src="assets/img/palarie-visiniu-240.webp" alt="" loading="lazy" width="240" height="171"><span>Tocă</span></li>
+      <li><img src="assets/img/esarfa-alba-240.webp" alt="" loading="lazy" width="240" height="360"><span>Eșarfă personalizată</span></li>
+      <li><img src="assets/img/cocarda-visiniu-240.webp" alt="" loading="lazy" width="240" height="400"><span>Insignă sau cocardă</span></li>
+      <li><img src="assets/img/diploma-a4-240.webp" alt="" loading="lazy" width="240" height="340"><span>Diplomă A4</span></li>
       <li class="kit-note"><b aria-hidden="true">⟳</b><span>Roba se returnează.<br>Accesoriile rămân amintire.</span></li>
     </ul>
   </div>

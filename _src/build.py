@@ -278,6 +278,81 @@ def interior(a):
     return "".join(f'<li><button type="button" data-view="{i}"><img src="{e(it["img"])}" alt="{e(a["name"])} — {e(it["title"])}" loading="lazy"></button><span>{e(it["title"])}</span></li>' for i, it in enumerate(a["interior"]))
 
 
+def thumb(src):
+    """Miniatura de 240 px a unei imagini (ca small() din app.js)."""
+    return re.sub(r"\.webp$", "-240.webp", src)
+
+
+def swatch(o, group, selected):
+    """Butonul unei opțiuni (culoare sau model de copertă), ca swatchHtml() din app.js."""
+    has_img = not o.get("hex") and o.get("img")
+    code = o["code"] if o.get("code") and o["code"] != "—" else ""
+    bg = f' style="--sw:{e(o["hex"])}"' if o.get("hex") else ""
+    chip = f'<img src="{e(thumb(o["img"]))}" alt="" fetchpriority="low">' if has_img else ""
+    return (f'<button type="button" class="sw{" has-img" if has_img else ""}{" is-on" if selected else ""}"{bg} data-sw="{group}"'
+            f' data-id="{e(o["id"])}" aria-pressed="{"true" if selected else "false"}" title="{e(o["name"])}{f" · cod {e(code)}" if code else ""}">'
+            f'<span class="sw-chip">{chip}</span><span class="sw-name">{e(o["name"])}{f"<small>cod {e(code)}</small>" if code else ""}</span></button>')
+
+
+def studio(html, a):
+    """Studioul albumului în starea inițială (prima opțiune aleasă, coperta afișată), la fel cum îl desenează
+    initStudio() din app.js: galeria de miniaturi, legenda, eticheta pozei, opțiunile de copertă și estimarea. Fiind deja
+    în HTML, pagina nu se mai rearanjează când rulează scriptul (fără „layout shift” sub galerie). Miniaturile au
+    fetchpriority="low": fiind vizibile din HTML, altfel ar primi prioritate mare și ar concura cu imaginea principală."""
+    o1 = (a.get("options") or [None])[0]
+    o2 = (a.get("options2") or [None])[0]
+    thumbs = [{"img": (o1 or {}).get("img") or a["img"], "title": "Coperta"}] + a["interior"]
+    gallery = "".join(f'<button type="button" class="{"is-on" if i == 0 else ""}" data-view="{i - 1}" aria-label="{e(t["title"])}">'
+                      f'<img src="{e(thumb(t["img"]))}" alt="" loading="lazy" fetchpriority="low"></button>' for i, t in enumerate(thumbs))
+    badge = ""
+    if a.get("recolor"):
+        caption = (f'Previzualizare orientativă pe fotografia reală a albumului: {a["optionLabel"].lower()} {o1["name"].lower()}'
+                   + (f', {a["option2Label"].lower()} {o2["name"].lower()}' if o2 else "") + ". Nuanța finală se confirmă pe mostra de material.")
+    elif a.get("photographed") and o1:
+        sel = f'catifea {o1["name"].lower()}' + (f' cu fundă {o2["name"].lower()}' if o2 else "")
+        badge = f'<i style="--a:{e(o1["hex"])};--b:{e((o2 or o1)["hex"])}"></i>Selecția ta: {e(sel)}'
+        caption = ("Fotografia prezintă exact combinația aleasă." if sel == a["photographed"]
+                   else f'Fotografia prezintă exemplarul real cu {a["photographed"]}; culorile alese apar în mostră.')
+    elif o1:
+        caption = f'{a["optionLabel"]}: {o1["name"]}' + (f' (cod {o1["code"]})' if o1.get("code") else "")
+    else:
+        caption = "Model cu aspect unic — se prezintă produsul exact."
+
+    html = html.replace('data-studio-thumbs aria-label="Galeria modelului"></div>', f'data-studio-thumbs aria-label="Galeria modelului">{gallery}</div>')
+    html = html.replace("data-studio-caption></p>", f"data-studio-caption>{e(caption)}</p>")
+    if badge:
+        html = html.replace("data-studio-badge hidden></span>", f"data-studio-badge>{badge}</span>")
+    steps = 1
+    for n, opts, label in ((1, a.get("options"), a.get("optionLabel")), (2, a.get("options2"), a.get("option2Label"))):
+        if not opts:
+            html = html.replace(f"data-studio-opt{n}>", f"data-studio-opt{n} hidden>")
+            continue
+        steps += 1
+        html = html.replace(f"<span data-opt{n}-label></span>", f"<span data-opt{n}-label>{e(label)}</span>")
+        html = html.replace(f"<strong data-opt{n}-name></strong>", f"<strong data-opt{n}-name>{e(opts[0]['name'])}</strong>")
+        html = html.replace(f"data-opt{n}-list></div>", f"data-opt{n}-list>{''.join(swatch(o, f'opt{n}', i == 0) for i, o in enumerate(opts))}</div>")
+    html = html.replace("data-qty-step>3</span>", f"data-qty-step>{steps}</span>")
+    qty = int(re.search(r'value="(\d+)" data-album-qty', html).group(1))
+    return html.replace("data-album-estimate aria-live=\"polite\"></div>", f'data-album-estimate aria-live="polite">{album_estimate(a, qty)}</div>')
+
+
+BONUS_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-4-6-1s6 1 6 1Zm0 0c2-4 6-4 6-1s-6 1-6 1Z"/></svg>')
+
+
+def album_estimate(a, qty):
+    """Estimarea pentru cantitatea inițială din formular, ca renderEstimate() din app.js."""
+    if qty >= C["albumMinQty"]:
+        out = (f'<div class="est-row"><span>{qty} albume × {lei(a["price"])}</span><b>{lei(qty * a["price"])}</b></div>'
+               '<p class="micro">Valoare estimată, cu ședința foto aferentă modelului inclusă.</p>')
+    else:
+        out = ('<div class="est-row quote"><span>Ofertă personalizată pentru această cantitate</span><b>Preț de confirmat</b></div>'
+               '<p class="micro">Modelul și opțiunile se păstrează; cererea se trimite normal.</p>')
+    if qty >= C["albumBonusMinQty"]:
+        return out + (f'<div class="pb-bonus">{BONUS_ICON}<div><b>Bonus: 1 album pentru diriginte</b>'
+                      f'<small>{qty} albume plătite + 1 album gratuit</small></div><span>0 lei</span></div>')
+    return out + f'<p class="pb-hint">Bonus pentru diriginte de la {C["albumBonusMinQty"]} albume plătite.</p>'
+
+
 def prerender(html, album=None):
     html = html.replace("data-album-cards></div>", f"data-album-cards>{album_cards()}</div>")
     html = html.replace("data-compare><thead></thead><tbody></tbody></table>", f"data-compare>{compare_table()}</table>")
@@ -293,6 +368,7 @@ def prerender(html, album=None):
     if album:
         html = html.replace("data-model-tabs></nav>", f"data-model-tabs>{model_tabs(album['id'])}</nav>")
         html = html.replace("data-interior></ol>", f"data-interior>{interior(album)}</ol>")
+        html = studio(html, album)
     return html
 
 

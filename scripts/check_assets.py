@@ -26,17 +26,22 @@ if 'cocarda-${id}' in app_js.read_text(encoding='utf8'):
     rosettes = data[data.index('scarves:'):data.index('insignaImg')]
     for rid in re.findall(r'\{ id: "([\w-]+)", name:', rosettes):
         referenced.add(f'assets/img/cocarda-{rid}.webp')
-# imaginile albumelor (copertă, opțiuni, interior): app.js le afișează ca miniaturi <nume>-480.webp
-albums = json.loads(subprocess.check_output(['node', '-e', 'global.window={};require(process.argv[1]);'
-                                             'process.stdout.write(JSON.stringify(window.ABS.albums))', str(data_js)]))
-for a in albums:
-    for img in [a['img']] + [x['img'] for k in ('options', 'options2', 'interior') for x in a.get(k) or [] if x.get('img')]:
-        variant = img[:-5] + '-480.webp'
-        assert (root / variant).is_file(), f'Lipsește miniatura {variant} (python3 scripts/responsive_images.py)'
-        referenced.add(variant)
-# variantele responsive (-480/-800) ale unei imagini folosite contează ca folosite
+# miniaturile <nume>-240.webp pe care app.js le calculează (small()): imaginile albumelor (copertă, opțiuni,
+# interior), robele și tocile din butoanele de culoare, cocardele și insigna
+site = json.loads(subprocess.check_output(['node', '-e', 'global.window={};require(process.argv[1]);'
+                                           'process.stdout.write(JSON.stringify(window.ABS))', str(data_js)]))
+thumbs = [a['img'] for a in site['albums']]
+thumbs += [x['img'] for a in site['albums'] for k in ('options', 'options2', 'interior') for x in a.get(k) or [] if x.get('img')]
+thumbs += [r[k] for r in site['outfit']['robes'] for k in ('img', 'hat', 'hatPers') if r.get(k)]
+thumbs += [f'assets/img/cocarda-{s["id"]}.webp' for s in site['outfit']['scarves'] + site['outfit'].get('extraRosettes', [])]
+thumbs.append(site['outfit']['insignaImg'])
+for img in thumbs:
+    variant = img[:-5] + '-240.webp'
+    assert (root / variant).is_file(), f'Lipsește miniatura {variant} (python3 scripts/responsive_images.py --no-measure)'
+    referenced.add(variant)
+# variantele responsive (-240/-480/-800) ale unei imagini folosite contează ca folosite
 for img in list(referenced):
-    for w in (480, 800, 1200):
+    for w in (240, 480, 800, 1200):
         variant = re.sub(r'\.webp$', f'-{w}.webp', img)
         if variant != img and (root / variant).is_file() and img.endswith('.webp'):
             referenced.add(variant)
