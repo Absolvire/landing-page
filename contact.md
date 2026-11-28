@@ -1,18 +1,27 @@
 # Contact Absolvire.ro — Vorbim despre absolvirea voastră.
 
-> Contact Absolvire.ro: telefon și email pentru albume de absolvire, robe, toci, eșarfe și festivități. Cererile de ofertă vin de la clase din toată țara.
+> Contact Absolvire.ro: telefon, email și formular pentru albume de absolvire, robe, toci, eșarfe și festivități. Răspundem claselor din toată țara.
 
 Pagina: https://www.absolvire.ro/contact  
 Actualizat: 2026-11-28
 
-Pentru o ofertă completă, alegeți produsele pe site și trimiteți cererea clasei. Pentru întrebări, ne găsiți la telefon sau pe email.
+Scrieți-ne prin formularul de mai jos, la telefon sau pe email. Pentru o ofertă completă, alegeți produsele pe site și trimiteți cererea clasei.
 
 ## Telefon și email
 
 [+40 723 882 511](tel:+40723882511)  
 [comenzi.scoli@gmail.com](mailto:comenzi.scoli@gmail.com)
 
-Pentru o ofertă rapidă, spuneți-ne de la început școala și localitatea, clasa, numărul aproximativ de elevi și data festivității.
+Pentru un răspuns rapid, spuneți-ne de la început școala și localitatea, clasa, numărul aproximativ de elevi și data festivității.
+
+## Date de identificare
+
+**ROBE ABSOLVIRE SRL**  
+Sediul: București, sector 2, Str. Vatra Luminoasă nr. 1  
+CIF 43761331 · Nr. Registrul Comerțului J40/2908/2021  
+Site: absolvire.ro
+
+Mai multe despre noi: [Despre Absolvire.ro](https://www.absolvire.ro/despre-noi).
 
 ## Cerere de ofertă pentru clasă
 
@@ -25,15 +34,6 @@ Albumele, ținuta de absolvire (robă, tocă, eșarfă, insignă sau cocardă), 
 ## Unde lucrăm
 
 Lucrăm cu clase și școli din toată România. Transportul, programarea ședințelor foto și a serviciilor pentru festivitate se stabilesc în oferta personalizată, după localitate.
-
-## Date de identificare
-
-**ROBE ABSOLVIRE SRL**  
-Sediul: București, sector 2, Str. Vatra Luminoasă nr. 1  
-CIF 43761331 · Nr. Registrul Comerțului J40/2908/2021  
-Site: absolvire.ro
-
-Mai multe despre noi: [Despre Absolvire.ro](https://www.absolvire.ro/despre-noi).
 
 Întrebări frecvente
 

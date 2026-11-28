@@ -15,7 +15,7 @@ SITE_URL = (os.environ.get("SITE_URL") or "https://www.absolvire.ro").rstrip("/"
 SITE_NAME = "Absolvire.ro"
 LOCALE = "ro_RO"
 FOUNDED = 2002  # anul de la care activează Absolvire.ro (foundingDate în JSON-LD, texte, llms.txt)
-LEGAL_UPDATED = "26 noiembrie 2026"  # data afișată pe paginile legale; schimb-o când modifici textele
+LEGAL_UPDATED = "28 noiembrie 2026"  # data afișată pe paginile legale; schimb-o când modifici textele
 
 HOME = ("Acasă", "index.html")
 VEST = ("Vestimentație", "vestimentatie.html")

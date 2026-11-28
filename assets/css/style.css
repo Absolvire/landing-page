@@ -566,6 +566,11 @@ input.is-invalid, textarea.is-invalid { border-color: #b3261e; background: #fff6
 .sum-block h3 { margin: 0 0 4px; font: 700 .72rem var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--gold-text); }
 .sum-block ul { margin: 0; padding-left: 18px; }
 .request-form { display: grid; gap: 12px; }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.contact-grid .legal h2:first-child { margin-top: 0; }
+.contact-sent { border-radius: 10px; padding: 12px 14px; background: #eef6ee; color: #1f4d2b; font-size: .9rem; }
+.contact-sent.is-error { background: #fff6f5; color: #8a1c14; }
+.contact-sent p { margin: 0; }
 .request-form h2 { font-size: 1.35rem; margin: 0; }
 .request-form details { border: 1px dashed var(--line); border-radius: 10px; padding: 10px 12px; }
 .request-form details[open] { display: grid; gap: 12px; }
@@ -625,7 +630,7 @@ body[data-page="cerere"] .cta-band { display: none; }
   .main-nav a[aria-current] { border-bottom-color: var(--line); }
   .cart-btn { margin-left: auto; }
   /* minmax(0, 1fr): o coloană nu se lățește peste ecran din cauza conținutului (ex. buton cu text lung) */
-  .album-studio, .config, .cap-grid, .photo-grid, .bundle-inner, .event-hero, .awards, .parade, .media-band, .print-banner, .request-grid { grid-template-columns: minmax(0, 1fr); }
+  .album-studio, .config, .cap-grid, .photo-grid, .bundle-inner, .event-hero, .awards, .parade, .media-band, .print-banner, .request-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); }
   .studio-gallery, .config-preview, .request-side { position: static; }
   .config-preview { justify-items: stretch; }
   .config-preview > .link-arrow { justify-self: start; }

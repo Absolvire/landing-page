@@ -1,6 +1,6 @@
 # Politica de confidențialitate
 
-> Cum prelucrează Absolvire.ro datele transmise prin cererea de ofertă: ce date colectăm, de ce, cât timp le păstrăm, cui le transmitem și ce drepturi aveți.
+> Cum prelucrează Absolvire.ro datele din cererea de ofertă și din formularul de contact: ce colectăm, de ce, cât timp le păstrăm și ce drepturi aveți.
 
 Pagina: https://www.absolvire.ro/politica-de-confidentialitate  
 Actualizat: 2026-11-28
@@ -9,7 +9,7 @@ Informații legale
 
 Politica privind prelucrarea datelor cu caracter personal și confidențialitatea acestora.
 
-Ultima actualizare: 26 noiembrie 2026
+Ultima actualizare: 28 noiembrie 2026
 
 ## 1. Cine prelucrează datele
 
@@ -20,6 +20,7 @@ Ne angajăm să luăm toate măsurile necesare pentru protejarea datelor dumneav
 ## 2. Ce date prelucrăm
 
 - **Date din cererea de ofertă:** numele persoanei de contact, telefonul, adresa de email, instituția, clasa sau grupul de clase, localitatea, numărul estimat de participanți și, opțional, data evenimentului, locația, bugetul și observațiile, împreună cu produsele și serviciile alese.
+- **Date din formularul de contact:** numele, adresa de email, mesajul și, opțional, telefonul.
 - **Materiale transmise pe email:** sigle, designuri, fotografii de referință sau liste necesare realizării produselor.
 - **Imagini foto/video** realizate în cadrul serviciilor contractate (ședințe foto pentru albume, fotografii pentru diplomă, foto-video la evenimente).
 - **Date de facturare**, atunci când cererea devine contract.
@@ -27,14 +28,15 @@ Ne angajăm să luăm toate măsurile necesare pentru protejarea datelor dumneav
 ## 3. De ce le prelucrăm și pe ce temei
 
 - **Răspunsul la cererea de ofertă și pregătirea contractului** — demersuri făcute la cererea dumneavoastră înainte de încheierea unui contract și executarea contractului (art. 6 alin. (1) lit. b GDPR).
+- **Răspunsul la mesajele trimise prin formularul de contact** — interesul nostru legitim de a răspunde solicitărilor (art. 6 alin. (1) lit. f GDPR) sau, când mesajul privește o ofertă, demersuri înainte de încheierea unui contract (art. 6 alin. (1) lit. b GDPR).
 - **Facturarea și evidența contabilă** — obligație legală (art. 6 alin. (1) lit. c GDPR).
 - **Realizarea fotografiilor și filmărilor și includerea lor în albume** — consimțământul dumneavoastră (art. 6 alin. (1) lit. a GDPR), pe care îl puteți retrage oricând, fără a afecta prelucrarea făcută până la retragere.
 - **Livrarea fotografiilor în format digital și a documentelor** necesare serviciului — executarea contractului.
 - **Protejarea formularului împotriva mesajelor automate (spam)** — interesul nostru legitim (art. 6 alin. (1) lit. f GDPR).
 
-## 4. Ce se întâmplă când trimiteți o cerere
+## 4. Ce se întâmplă când trimiteți o cerere sau un mesaj
 
-Cererea de ofertă este transmisă pe email echipei Absolvire.ro prin serviciul **Web3Forms**, care acționează ca persoană împuternicită și livrează mesajul în căsuța noastră de email. Nu folosim cererea în alte scopuri decât pentru a vă răspunde și, dacă acceptați oferta, pentru executarea contractului.
+Cererea de ofertă și mesajele din formularul de contact sunt transmise pe email echipei Absolvire.ro prin serviciul **Web3Forms**, care acționează ca persoană împuternicită și livrează mesajul în căsuța noastră de email. Nu le folosim în alte scopuri decât pentru a vă răspunde și, dacă acceptați oferta, pentru executarea contractului.
 
 ## 5. Ce rămâne în browserul dumneavoastră
 
@@ -56,11 +58,11 @@ Nu folosim cookie-uri de publicitate. Alegerea dumneavoastră este reținută î
 - Documentele justificative (facturi, contracte și altele asemenea) — **5 ani** de la încheierea exercițiului financiar în care au fost emise.
 - Imaginile foto/video — șterse în cel mult **30 de zile** de la încheierea relației contractuale sau de la retragerea consimțământului.
 - Datele de contact (telefon, email) — șterse în cel mult **90 de zile** de la încheierea relației contractuale sau de la retragerea consimțământului.
-- Cererile de ofertă care nu devin contract și orice alte date — păstrate cât este necesar scopului și șterse în cel mult **90 de zile** de la îndeplinirea lui.
+- Cererile de ofertă și mesajele de contact care nu devin contract și orice alte date — păstrate cât este necesar scopului și șterse în cel mult **90 de zile** de la îndeplinirea lui.
 
 ## 7. Cui transmitem datele
 
-- **Web3Forms** — pentru transmiterea cererii de ofertă pe email.
+- **Web3Forms** — pentru transmiterea pe email a cererii de ofertă și a mesajelor din formularul de contact.
 - **Furnizorul serviciului de email** folosit de echipă — pentru primirea și gestionarea corespondenței.
 - **Google** (Google Tag Manager și Google Analytics) — date de măsurare a vizitelor, cu cookie-uri doar dacă ați acceptat cookie-urile de analiză.
 - **Autorități publice** (ANAF, organe de cercetare, instanțe, executori judecătorești și alte instituții) — numai atunci când legea ne obligă.

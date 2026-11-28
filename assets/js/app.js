@@ -717,6 +717,66 @@
     jump();
   })();
 
+  /* ================= Formulare: validare și trimitere (Web3Forms) =================
+     Folosite de „Cererea mea” și de formularul de contact. */
+  function checkRequired(form, message) {
+    const err = $("[data-form-error]", form);
+    $$(".is-invalid", form).forEach((i) => i.classList.remove("is-invalid"));
+    const invalid = $$("input[required], textarea[required]", form).filter((i) => (i.type === "checkbox" ? !i.checked : !i.value.trim()) || !i.checkValidity());
+    if (invalid.length) {
+      invalid.forEach((i) => i.classList.add("is-invalid"));
+      err.textContent = message;
+      err.hidden = false; invalid[0].focus(); return false;
+    }
+    err.hidden = true;
+    return true;
+  }
+  async function sendForm(payload, botcheck) {
+    if (!C.submitEndpoint) return true;
+    if (botcheck) return true; // honeypot bifat → spam: nu trimitem, dar nu dăm de bănuit
+    try {
+      const r = await fetch(C.submitEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) });
+      const json = await r.json().catch(() => ({}));
+      return r.ok && json.success !== false;
+    } catch (_) { return false; }
+  }
+  const roNow = (d) => `${d.toLocaleString("ro-RO", { timeZone: "Europe/Bucharest", dateStyle: "long", timeStyle: "short" })} (ora României)`;
+
+  /* ================= Formularul de contact ================= */
+  (function initContactForm() {
+    const form = $("[data-contact-form]");
+    if (!form) return;
+    const btn = $("button[type=submit]", form), sent = $("[data-contact-sent]", form);
+    let sending = false;
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (sending || !checkRequired(form, "Completează câmpurile marcate.")) return;
+      sending = true; btn.disabled = true; btn.textContent = "Se trimite…"; sent.hidden = true;
+      const data = Object.fromEntries(new FormData(form).entries());
+      const name = data.name.trim(), phone = data.phone.trim();
+      const fields = { "Trimis": roNow(new Date()) };
+      if (phone) fields["Telefon"] = phone;
+      fields["Acord prelucrare date"] = "Da";
+      const payload = Object.assign({
+        access_key: C.submitAccessKey,
+        subject: `Mesaj de contact — ${name}`,
+        from_name: "Absolvire.ro — formular de contact",
+        replyto: data.email.trim(),
+        name,
+        email: data.email.trim(),
+        message: data.message.trim(),
+      }, fields);
+      const delivered = await sendForm(payload, data.botcheck);
+      sent.innerHTML = delivered
+        ? `<p><b>Mulțumim, ${esc(name.split(" ")[0])}!</b> Mesajul a fost trimis; vă răspundem pe email${phone ? " sau la telefon" : ""}.</p>`
+        : `<p><b>Mesajul nu a putut fi trimis.</b> Încercați din nou sau scrieți-ne direct la <a href="mailto:${esc(C.contact.email)}">${esc(C.contact.email)}</a>.</p>`;
+      sent.classList.toggle("is-error", !delivered);
+      sent.hidden = false;
+      if (delivered) form.reset();
+      btn.disabled = false; btn.textContent = "Trimite mesajul"; sending = false;
+    });
+  })();
+
   /* ================= Pagina „Cererea mea” ================= */
   (function initCartPage() {
     const root = $("[data-cart-page]");
@@ -795,7 +855,7 @@
     function orderFields(number, when, data, items) {
       const f = {};
       f["Număr cerere"] = number;
-      f["Trimisă"] = `${when.toLocaleString("ro-RO", { timeZone: "Europe/Bucharest", dateStyle: "long", timeStyle: "short" })} (ora României)`;
+      f["Trimisă"] = roNow(when);
       FIELD_LABELS.forEach(([k, l]) => { if (data[k] && String(data[k]).trim()) f[l] = k === "individual" || k === "gdpr" ? "Da" : String(data[k]).trim(); });
       let subtotal = 0; const toConfirm = [], freebies = [];
       items.forEach((it, i) => {
@@ -826,15 +886,8 @@
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (sending) return; // previne trimiterile duble
-      const err = $("[data-form-error]");
-      $$(".is-invalid", form).forEach((i) => i.classList.remove("is-invalid"));
-      const invalid = $$("input[required], textarea[required]", form).filter((i) => (i.type === "checkbox" ? !i.checked : !i.value.trim()) || !i.checkValidity());
-      if (invalid.length) {
-        invalid.forEach((i) => i.classList.add("is-invalid"));
-        err.textContent = "Completează câmpurile marcate. Datele opționale pot fi trimise ulterior.";
-        err.hidden = false; invalid[0].focus(); return;
-      }
-      err.hidden = true; sending = true;
+      if (!checkRequired(form, "Completează câmpurile marcate. Datele opționale pot fi trimise ulterior.")) return;
+      sending = true;
       const btn = $("button[type=submit]", form); btn.disabled = true; btn.textContent = "Se trimite…";
       const d = new Date();
       const number = `ABS-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}-${Math.floor(1000 + Math.random() * 9000)}`;
@@ -852,15 +905,7 @@
         email: data.email,
         message,
       }, order.fields);
-      const send = async () => {
-        if (!C.submitEndpoint) return true;
-        if (data.botcheck) return true; // honeypot bifat → spam: nu trimitem, dar nu dăm de bănuit
-        try {
-          const r = await fetch(C.submitEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) });
-          const json = await r.json().catch(() => ({}));
-          return r.ok && json.success !== false;
-        } catch (_) { return false; }
-      };
+      const send = () => sendForm(payload, data.botcheck);
       const delivered = await send();
       // Cererea se salvează local chiar dacă notificarea eșuează (poate fi retrimisă).
       try { const all = JSON.parse(localStorage.getItem("absolvire-cereri") || "[]"); all.push(Object.assign({ delivered }, request)); localStorage.setItem("absolvire-cereri", JSON.stringify(all)); } catch (_) {}
