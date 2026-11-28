@@ -32,7 +32,8 @@ un link intern are „.html”.
 | `albume.html` | Toate modelele + tabel comparativ |
 | `album-economy/velvet/deluxe/class/elite.html` | Pagina fiecărui album: simulator de copertă, estimare cu pragul de 15, interior, promoții asociate |
 | `vestimentatie.html` | Configuratorul ținutei complete (robă, pălărie, eșarfă, insignă/cocardă, diplomă A4, bonus diriginte) |
-| `palarie.html`, `esarfa.html`, `insigna-cocarda.html` | Configuratoarele individuale („Nu vreau ținuta completă”) |
+| `toca.html`, `esarfa.html`, `insigna-cocarda.html` | Configuratoarele individuale („Nu vreau ținuta completă”) |
+| `palarie.html` | Generată: trimitere spre `/toca` (adresa veche; vezi `REDIRECTS` în `_src/seo.py`) |
 | `foto-video.html`, `festivitati.html`, `banchete.html` | Fotografii pentru diplomă, servicii de festivitate și de banchet |
 | `premiere.html`, `parade.html` | Diplome, medalii, plachete; steaguri, pancarte și proiecte speciale |
 | `pachete.html`, `promotii.html` | Pachete vestimentație + album (fără preț public); oferte active cu filtre |

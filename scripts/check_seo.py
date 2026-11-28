@@ -30,11 +30,20 @@ def meta(p, attr, key):
 
 
 def check():
-    parsed, titles, descriptions = {}, [], []
+    parsed, titles, descriptions, redirects = {}, [], [], {}
     site = pages(DIST)
     assert site, 'dist/ nu conține pagini — a rulat scripts/build.py?'
     for name, f, indexable in site:
         s = f.read_text(encoding='utf8')
+        # Adresă mutată (_src/seo.py REDIRECTS): doar trimitere spre pagina nouă, cu canonical spre ea
+        refresh = re.search(r'<meta http-equiv="refresh" content="0; url=([\w-]+)">', s)
+        if refresh:
+            target = refresh.group(1) + '.html'
+            assert (DIST / target).is_file() and target != name, (f, 'trimitere spre o pagină inexistentă')
+            assert f'<link rel="canonical" href="{page_url(target)}">' in s, (f, 'trimiterea are canonical spre pagina nouă')
+            assert not f.with_suffix('.md').exists(), (f, 'trimiterea nu are versiune Markdown')
+            redirects[f.resolve()] = name
+            continue
         p = Page()
         p.feed(s)
         parsed[f.resolve()] = p
@@ -107,9 +116,11 @@ def check():
                     target = base / (rel + '.html')
                 target = target.resolve()
                 assert target.exists(), (f, a[k])
+                assert target not in redirects, (f, a[k], 'link spre o adresă mutată: folosește adresa nouă')
                 if u.fragment and target in parsed and not u.fragment.startswith('promo-'):
                     assert u.fragment in parsed[target].ids, (f, a[k])
 
+    site = [x for x in site if x[1].resolve() not in redirects]
     assert len(set(titles)) == len(site) and len(set(descriptions)) == len(site), 'titluri sau descrieri duplicate'
     urls = [x.text for x in ET.parse(DIST / 'sitemap.xml').findall('.//{*}loc')]
     assert set(urls) == {page_url(name) for name, _, idx in site if idx and name != '404.html'}, 'sitemap.xml nu corespunde paginilor indexabile'
@@ -119,7 +130,7 @@ def check():
     for name, _, idx in site:
         if idx and name not in ('index.html', '404.html') and not name.startswith(('termeni', 'politica')):
             assert f'({BASE}{name[:-5]}.md)' in llms, (name, 'lipsește din llms.txt')
-    print(f'SEO checks passed: {len(site)} pages, unique metadata, canonical/Open Graph, schema, links, images, sitemap, robots, llms.txt and Markdown pages.')
+    print(f'SEO checks passed: {len(site)} pages + {len(redirects)} redirects, unique metadata, canonical/Open Graph, schema, links, images, sitemap, robots, llms.txt and Markdown pages.')
 
 
 if __name__ == '__main__':

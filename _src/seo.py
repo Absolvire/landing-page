@@ -21,10 +21,10 @@ HOME = ("Acasă", "index.html")
 VEST = ("Vestimentație", "vestimentatie.html")
 
 PAGES = {
-    "index": {"title": "Albume de absolvire, robe și festivități | Absolvire.ro", "img": "assets/img/photo-wall.webp", "crumbs": []},
+    "index": {"title": "Albume de absolvire, robe și toci | Absolvire.ro", "img": "assets/img/photo-wall.webp", "crumbs": []},
     "albume": {"title": "Albume de absolvire: modele și prețuri | Absolvire.ro", "img": "assets/img/velvet-cover-wide.webp", "crumbs": [("Albume", "albume.html")]},
-    "vestimentatie": {"title": "Ținuta completă de absolvire, 100 lei | Absolvire.ro", "img": "assets/img/roba-visiniu-pack.webp", "crumbs": [VEST]},
-    "palarie": {"title": "Pălărie de absolvire personalizată | Absolvire.ro", "img": "assets/img/palarie-visiniu-pers.webp", "crumbs": [VEST, ("Pălărie", "palarie.html")]},
+    "vestimentatie": {"title": "Închiriere robe de absolvire, tocă și eșarfă | Absolvire.ro", "img": "assets/img/roba-visiniu-pack.webp", "crumbs": [VEST]},
+    "toca": {"title": "Toca de absolvire personalizată, 50 lei | Absolvire.ro", "img": "assets/img/palarie-visiniu-pers.webp", "crumbs": [VEST, ("Toca de absolvire", "toca.html")]},
     "esarfa": {"title": "Eșarfă de absolvire personalizată | Absolvire.ro", "img": "assets/img/esarfa-alba.webp", "crumbs": [VEST, ("Eșarfă", "esarfa.html")]},
     "insigna-cocarda": {"title": "Insignă și cocardă de absolvire | Absolvire.ro", "img": "assets/img/cocarda-visiniu.webp", "crumbs": [VEST, ("Insignă / cocardă", "insigna-cocarda.html")]},
     "foto-video": {"title": "Foto pentru diplomă și foto-video eveniment | Absolvire.ro", "img": "assets/img/photo-wall.webp", "crumbs": [("Foto și video", "foto-video.html")]},
@@ -44,12 +44,23 @@ PAGES = {
 }
 
 
+# Adrese mutate: pagina veche rămâne ca trimitere (meta refresh + canonical) spre cea nouă,
+# ca linkurile și rezultatele de căutare existente să nu ducă la 404. GitHub Pages nu are 301.
+REDIRECTS = {"palarie": "toca"}
+
+
 def album_page(a):
     return {
         "title": f"Album de absolvire {a['name']}, {a['price']} lei/elev | Absolvire.ro",
         "img": a["img"],
         "crumbs": [("Albume", "albume.html"), (a["name"], f"album-{a['id']}.html")],
     }
+
+
+def or_list(items):
+    """„a, b sau c” — enumerare în text."""
+    items = list(items)
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " sau " + items[-1]
 
 
 def lei(n):
@@ -65,6 +76,8 @@ def faq(page, data, album=None):
     bonus_q = c["outfitBonusMinQty"]
     price_list = ", ".join(f"{a['name']} {lei(a['price'])}" for a in albums)
     fest = {x["id"]: x for x in data["festivalServices"]}
+    robe_colors = or_list(r["name"].lower() for r in o["robes"])
+    scarf_colors = or_list(x["name"].lower() for x in o["scarves"])
 
     common = {
         "ferm": ("Trimiterea cererii este o comandă fermă?",
@@ -78,11 +91,11 @@ def faq(page, data, album=None):
             ("De când activează Absolvire.ro?",
              f"Absolvire.ro activează din {FOUNDED}. De peste 20 de ani pregătim albume, vestimentație și evenimente de absolvire pentru promoțiile de absolvenți din România."),
             ("Ce oferă Absolvire.ro?",
-             "Albume de absolvire cu selecție online a fotografiilor, vestimentație de absolvire (robă închiriată, pălărie, eșarfă, insignă sau cocardă, diplomă), fotografii pentru diplomă, servicii pentru festivitate și bal, diplome, medalii și decoruri pentru parade — toate într-o singură cerere de ofertă."),
+             "Albume de absolvire cu selecție online a fotografiilor, vestimentație de absolvire (robă închiriată, tocă, eșarfă, insignă sau cocardă, diplomă), fotografii pentru diplomă, servicii pentru festivitate și bal, diplome, medalii și decoruri pentru parade — toate într-o singură cerere de ofertă."),
             ("Cât costă un album de absolvire?",
              f"Prețurile de referință sunt per elev, pentru minimum {min_q} albume contra cost: {price_list}. Ședința foto aferentă modelului este inclusă."),
             ("Cât costă ținuta completă de absolvire?",
-             f"Ținuta completă (robă închiriată, pălărie, eșarfă, insignă și diplomă A4) costă {lei(o['basePriceInsigna'])} per elev; cu cocardă în loc de insignă, {lei(o['basePriceCocarda'])}."),
+             f"Ținuta completă (robă închiriată, tocă, eșarfă, insignă și diplomă A4) costă {lei(o['basePriceInsigna'])} per elev; cu cocardă în loc de insignă, {lei(o['basePriceCocarda'])}."),
             ("Cum își aleg elevii fotografiile pentru album?",
              "După ședința foto, fiecare elev primește acces individual la platforma online cu fotografiile sale și își alege imaginile pentru pagina sa din album, de pe telefon sau calculator."),
             common["ferm"],
@@ -116,24 +129,30 @@ def faq(page, data, album=None):
     if page == "vestimentatie":
         return [
             ("Ce include ținuta completă de absolvire?",
-             "Robă închiriată, pălărie cu panglică în culoarea eșarfei și ciucure cu medalionul anului, eșarfă personalizată cu instituția și promoția, insignă sau cocardă personalizată și diplomă A4 inclusă în preț."),
+             "Robă închiriată, tocă cu panglică în culoarea eșarfei și ciucure cu medalionul anului, eșarfă personalizată cu instituția și promoția, insignă sau cocardă personalizată și diplomă A4 inclusă în preț."),
             ("Cât costă ținuta completă?",
-             f"{lei(o['basePriceInsigna'])} per elev cu insignă și {lei(o['basePriceCocarda'])} cu cocardă. Designul comun pe capacul pălăriei costă +{lei(o['capCommonDesign'])}, iar diploma pe suport de catifea +{lei(o['diplomaVelvetUpgrade'])} per elev."),
+             f"{lei(o['basePriceInsigna'])} per elev cu insignă și {lei(o['basePriceCocarda'])} cu cocardă. Designul comun pe capacul tocii costă +{lei(o['capCommonDesign'])}, iar diploma pe suport de catifea +{lei(o['diplomaVelvetUpgrade'])} per elev."),
             ("Dirigintele primește ținuta gratuit?",
              f"De la {bonus_q} pachete plătite, clasa primește 1 pachet gratuit pentru diriginte. Pachetul gratuit este evidențiat separat și nu contribuie la prag."),
             ("Roba se cumpără sau se închiriază?",
-             "Roba se închiriază și se returnează; pălăria, eșarfa, insigna sau cocarda și diploma rămân amintire."),
-            ("Pot cumpăra doar pălăria sau doar eșarfa?",
-             f"Da. Pălăria ({lei(s['palarie'])}), eșarfa ({lei(s['esarfa'])}), insigna ({lei(s['insigna'])}) și cocarda ({lei(s['cocarda'])}) se pot comanda separat, cu cantități independente."),
+             "Roba se închiriază și se returnează; toca, eșarfa, insigna sau cocarda și diploma rămân amintire."),
+            ("Pot cumpăra doar toca sau doar eșarfa?",
+             f"Da. Toca ({lei(s['palarie'])}), eșarfa ({lei(s['esarfa'])}), insigna ({lei(s['insigna'])}) și cocarda ({lei(s['cocarda'])}) se pot comanda separat, cu cantități independente."),
+            ("În ce culori sunt robele, tocile și eșarfele?",
+             f"Roba și toca se fac în {robe_colors}. Eșarfa și panglica tocii se aleg dintre: {scarf_colors}."),
         ]
-    if page == "palarie":
+    if page == "toca":
         return [
-            ("Cât costă o pălărie de absolvire?",
-             f"{lei(s['palarie'])} bucata, cu bentiță colorată și ciucure cu anul promoției. De exemplu, 25 de pălării fără imprimare pe capac costă {lei(25 * s['palarie'])}."),
-            ("Cum se personalizează capacul pălăriei?",
-             f"Cu un design comun pentru toată clasa (+{lei(o['capCommonDesign'])} pe pălărie) sau cu un design individual încărcat de fiecare elev în platforma online (preț de confirmat)."),
-            ("Pot alege culoarea panglicii separat?",
-             "Da. La pălăria cumpărată separat, panglica se alege independent de culoarea pălăriei."),
+            ("Ce este toca de absolvire?",
+             "Toca este pălăria de absolvire cu capac pătrat, purtată cu roba la festivitatea de absolvire. Are bentiță colorată și ciucure; la Absolvire.ro, ciucurele are medalionul auriu cu anul promoției."),
+            ("Cât costă o tocă de absolvire?",
+             f"{lei(s['palarie'])} bucata, cu bentiță colorată și ciucure cu anul promoției. De exemplu, 25 de toci fără imprimare pe capac costă {lei(25 * s['palarie'])}."),
+            ("În ce culori este disponibilă toca?",
+             f"Toca se face în {robe_colors}. Panglica se alege separat, în culorile eșarfelor: {scarf_colors}."),
+            ("Cum se personalizează capacul tocii?",
+             f"Cu un design comun pentru toată clasa (+{lei(o['capCommonDesign'])} pe tocă) sau cu un design individual încărcat de fiecare elev în platforma online (preț de confirmat)."),
+            ("Pot comanda toca și eșarfa împreună?",
+             f"Da. Toca ({lei(s['palarie'])}) și eșarfa personalizată ({lei(s['esarfa'])}) se pot comanda separat sau împreună; în ținuta completă, cu robă închiriată, panglica tocii preia culoarea eșarfei."),
         ]
     if page == "esarfa":
         return [

@@ -9,7 +9,7 @@ Pachete vestimentație + album
 
 Combinați ținuta completă cu albumul ales. Pachetele complete nu au preț public — echipa vă transmite oferta după numărul de elevi și configurația aleasă.
 
-- **Ținuta completă** — robă închiriată, pălărie, eșarfă, insignă sau cocardă și diplomă A4.
+- **Ținuta completă** — robă închiriată, tocă, eșarfă, insignă sau cocardă și diplomă A4.
 - **Albumul clasei** — Economy, Velvet, Deluxe, Class sau Elite, cu ședința foto aferentă.
 - **O singură cerere** — cu toate opțiunile alese, confirmată de echipa Absolvire.ro.
 

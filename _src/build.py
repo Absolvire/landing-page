@@ -396,12 +396,12 @@ def page_graph(page, url, meta, qa, album=None):
     if page == "albume":
         g.append(item_list([product(f"Album de absolvire {a['name']}", a["short"], a["img"], f"album-{a['id']}.html", offer(a["price"], "elev", C["albumMinQty"])) for a in data["albums"]]))
     if page == "vestimentatie":
-        g.append(product("Ținuta completă de absolvire", "Robă închiriată, pălărie, eșarfă personalizată, insignă sau cocardă și diplomă A4 inclusă.",
+        g.append(product("Ținuta de absolvire: robă închiriată, tocă și eșarfă", "Robă de absolvire închiriată, tocă, eșarfă personalizată, insignă sau cocardă și diplomă A4 inclusă.",
                          "assets/img/roba-visiniu-pack.webp", url,
                          {"@type": "AggregateOffer", "lowPrice": o["basePriceInsigna"], "highPrice": o["basePriceCocarda"], "priceCurrency": "RON", "offerCount": 2,
                           "availability": AVAILABILITY}))
-    if page == "palarie":
-        g.append(product("Pălărie de absolvire cu bentiță și ciucure cu anul", "Pălărie de absolvire; panglica și personalizarea capacului se aleg separat.",
+    if page == "toca":
+        g.append(product("Toca de absolvire cu bentiță și ciucure cu anul", "Toca de absolvire (pălărie cu capac pătrat); culoarea, panglica și personalizarea capacului se aleg separat.",
                          "assets/img/palarie-visiniu.webp", url, offer(s["palarie"], "buc.")))
     if page == "esarfa":
         g.append(product("Eșarfă de absolvire personalizată", "Eșarfă cu denumirea instituției și anul promoției, imprimare albă sau neagră după nuanță.",
@@ -447,7 +447,7 @@ def seo_head(page_key, url, meta, title, desc, robots_noindex):
     tags += [
         f'<link rel="canonical" href="{e(absu(url))}">',
         f'<meta name="robots" content="{"noindex, follow" if robots_noindex else "index, follow, max-image-preview:large"}">',
-        f'<meta property="og:type" content="{"product" if page_key in ("album", "palarie", "esarfa") else "website"}">',
+        f'<meta property="og:type" content="{"product" if page_key in ("album", "toca", "esarfa") else "website"}">',
         f'<meta property="og:site_name" content="{seo.SITE_NAME}">',
         f'<meta property="og:locale" content="{seo.LOCALE}">',
         f'<meta property="og:title" content="{e(title)}">',
@@ -578,9 +578,28 @@ for path in sorted((SRC / "pages").glob("*.html")):
     written.append(url)
     index_entries.append((url, title, desc, smeta, qa))
 
+REDIRECT_PAGE = """<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <title>{title}</title>
+  <link rel="canonical" href="{canonical}">
+  <meta http-equiv="refresh" content="0; url={target}">
+</head>
+<body>
+  <p>Pagina s-a mutat: <a href="{target}">{title}</a>.</p>
+</body>
+</html>
+"""
+for old, new in seo.REDIRECTS.items():
+    assert not (SRC / "pages" / f"{old}.html").exists(), f"{old}.html are și sursă, și trimitere"
+    (ROOT / f"{old}.html").write_text(REDIRECT_PAGE.format(
+        title=e(seo.PAGES[new]["title"]), canonical=e(absu(f"{new}.html")), target=e(new)), encoding="utf8")
+    (ROOT / md_name(f"{old}.html")).unlink(missing_ok=True)
+
 # ------------------------------------------------------------------ sitemap, robots, llms.txt
 order = ["index.html", "albume.html"] + [f"album-{a['id']}.html" for a in data["albums"]] + [
-    "vestimentatie.html", "palarie.html", "esarfa.html", "insigna-cocarda.html", "pachete.html",
+    "vestimentatie.html", "toca.html", "esarfa.html", "insigna-cocarda.html", "pachete.html",
     "foto-video.html", "festivitati.html", "banchete.html", "premiere.html", "parade.html", "promotii.html",
     "termeni-si-conditii.html", "politica-de-confidentialitate.html"]
 indexable = {u: (t, d, m, q) for u, t, d, m, q in index_entries if not m.get("noindex") and not m.get("unlisted")}
@@ -602,7 +621,7 @@ o = data["outfit"]
 llms = [
     f"# {seo.SITE_NAME}",
     "",
-    f"> Absolvire.ro activează din {seo.FOUNDED}. Albume de absolvire cu selecție online a fotografiilor, vestimentație de absolvire (robă închiriată, pălărie, eșarfă, insignă sau cocardă, diplomă A4), fotografii pentru diplomă, servicii pentru festivitate și bal, diplome, medalii și decoruri. Clienții configurează produsele pe site și trimit o cerere de ofertă și disponibilitate; echipa confirmă oferta finală.",
+    f"> Absolvire.ro activează din {seo.FOUNDED}. Albume de absolvire cu selecție online a fotografiilor, vestimentație de absolvire (robă închiriată, tocă, eșarfă, insignă sau cocardă, diplomă A4), fotografii pentru diplomă, servicii pentru festivitate și bal, diplome, medalii și decoruri. Clienții configurează produsele pe site și trimit o cerere de ofertă și disponibilitate; echipa confirmă oferta finală.",
     "",
     "Toate prețurile sunt în lei (RON) și sunt prețuri de referință; transportul, disponibilitatea și programarea se confirmă în oferta personalizată. Trimiterea cererii nu este comandă fermă.",
     "",
@@ -617,8 +636,8 @@ llms += [
     f"- [Comparație modele]({mdu('albume.html')})",
     "",
     "## Vestimentație",
-    f"- [Ținuta completă]({mdu('vestimentatie.html')}): robă închiriată + pălărie + eșarfă + insignă + diplomă A4, {lei(o['basePriceInsigna'])}/elev; cu cocardă {lei(o['basePriceCocarda'])}. Design comun pe capac +{lei(o['capCommonDesign'])}. De la {C['outfitBonusMinQty']} pachete plătite, 1 pachet gratuit pentru diriginte.",
-    f"- [Pălărie]({mdu('palarie.html')}): {lei(s['palarie'])}/buc.",
+    f"- [Ținuta completă]({mdu('vestimentatie.html')}): robă închiriată + tocă + eșarfă + insignă + diplomă A4, {lei(o['basePriceInsigna'])}/elev; cu cocardă {lei(o['basePriceCocarda'])}. Design comun pe capac +{lei(o['capCommonDesign'])}. De la {C['outfitBonusMinQty']} pachete plătite, 1 pachet gratuit pentru diriginte.",
+    f"- [Toca de absolvire]({mdu('toca.html')}): {lei(s['palarie'])}/buc.",
     f"- [Eșarfă personalizată]({mdu('esarfa.html')}): {lei(s['esarfa'])}/buc.",
     f"- [Insignă / cocardă]({mdu('insigna-cocarda.html')}): insignă {lei(s['insigna'])}/buc., cocardă {lei(s['cocarda'])}/buc.",
     f"- [Pachete vestimentație + album]({mdu('pachete.html')}): ofertă personalizată, fără preț public.",

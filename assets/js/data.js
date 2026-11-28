@@ -223,7 +223,7 @@ window.ABS = {
 
   /* ---------------- Recomandări (secțiunea 23) ---------------- */
   recos: {
-    "palarie": { title: "Pălărie cu panglică asortată", text: "În culorile eșarfei, cu ciucure și medalionul anului.", img: "assets/img/palarie-visiniu.webp", href: "palarie", cta: "Configurează" },
+    "palarie": { title: "Tocă cu panglică asortată", text: "În culorile eșarfei, cu ciucure și medalionul anului.", img: "assets/img/palarie-visiniu.webp", href: "toca", cta: "Configurează" },
     "esarfa": { title: "Eșarfă asortată", text: "Personalizată cu instituția și promoția.", img: "assets/img/esarfa-alba.webp", tint: true, href: "esarfa", cta: "Configurează" },
     "insigna": { title: "Insignă sau cocardă", text: "Un detaliu de distincție pentru fiecare absolvent.", img: "assets/img/cocarda-visiniu.webp", href: "insigna-cocarda", cta: "Configurează" },
     "diploma-a4": { title: "Diplomă standard A4", text: "Model clasic, personalizat cu numele elevului.", img: "assets/img/diploma-a4.webp", href: "premiere", cta: "Vezi produsul" },

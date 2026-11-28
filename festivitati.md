@@ -30,7 +30,7 @@ Serviciile fără tarif automat apar cu „Preț la cerere”. Orașul și dispo
 - Scaune de închiriat pentru festivitate — Preț la cerere
 - Photo wall / photo corner tematic — Preț la cerere
 
-[**Vestimentație**Robe, pălării, eșarfe și cocarde în culorile clasei](https://www.absolvire.ro/vestimentatie)
+[**Vestimentație**Robe, toci, eșarfe și cocarde în culorile clasei](https://www.absolvire.ro/vestimentatie)
 
 [**Premiere și diplome**Diplome, medalii, plachete și trofee](https://www.absolvire.ro/premiere)
 

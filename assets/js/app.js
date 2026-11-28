@@ -90,7 +90,7 @@
     $("[data-stole-year]", st).textContent = year;
   }
 
-  // Bentița pălăriei: stratul extras din fotografie, colorat în culoarea aleasă
+  // Bentița tocii: stratul extras din fotografie, colorat în culoarea aleasă
   function paintBand(el, robe, hex) {
     if (!el || !robe.band) return;
     const url = `url("${new URL(robe.band, location.href).href}")`;
@@ -289,7 +289,7 @@
         const r = O.robes.find((x) => x.id === img.dataset.capRobe);
         if (!r || !r[KEY[mode]]) return;
         setSrc(img, r[KEY[mode]]);
-        img.alt = `Pălărie ${r.name.toLowerCase()} ${LABEL[mode]}`;
+        img.alt = `Tocă de absolvire ${r.name.toLowerCase()} ${LABEL[mode]}`;
       });
       $("[data-cap-note]", visual).hidden = mode !== "individual";
       visual.dataset.mode = mode;
@@ -432,7 +432,7 @@
       markSwatches(root, "rosette", st.rosette.id);
       $("[data-o-robe-name]").textContent = st.robe.name;
       $("[data-o-scarf-name]").textContent = `${st.scarf.name} · cod ${st.scarf.code}`;
-      $("[data-o-print]").innerHTML = `<i style="--sw:${esc(st.scarf.hex)}"></i>Imprimare <b>${printWord(st.scarf)}</b> pe eșarfa ${esc(st.scarf.name.toLowerCase())}. Panglica pălăriei preia culoarea eșarfei.`;
+      $("[data-o-print]").innerHTML = `<i style="--sw:${esc(st.scarf.hex)}"></i>Imprimare <b>${printWord(st.scarf)}</b> pe eșarfa ${esc(st.scarf.name.toLowerCase())}. Panglica tocii preia culoarea eșarfei.`;
       $("[data-o-rosette]").hidden = st.badge !== "cocarda";
       $("[data-o-rosette-name]").textContent = st.rosette.name;
       $("[data-o-rosette-rec]").textContent = st.rosette.id === rec.id ? "recomandat" : `recomandat: ${rec.name}`;
@@ -457,17 +457,17 @@
       const unit = base + capAdd + dipAdd;
       const bonus = qty >= C.outfitBonusMinQty;
       const lines = [
-        [`Pachet de bază <small>(robă + pălărie + eșarfă + insignă + diplomă A4)</small>`, `${O.basePriceInsigna} lei / pachet`],
+        [`Pachet de bază <small>(robă + tocă + eșarfă + insignă + diplomă A4)</small>`, `${O.basePriceInsigna} lei / pachet`],
         st.badge === "cocarda" && ["Cocardă în loc de insignă", `+${O.basePriceCocarda - O.basePriceInsigna} lei / pachet`],
-        capAdd && ["Design comun pe capacul pălăriei", `+${capAdd} lei / pachet`],
+        capAdd && ["Design comun pe capacul tocii", `+${capAdd} lei / pachet`],
         dipAdd && ["Diplomă pe suport de catifea", `+${dipAdd} lei / elev`],
       ].filter(Boolean);
       $("[data-o-price]").innerHTML = priceBox(lines, st.cap === "individual" ? "Subtotal cunoscut" : "Total estimat", `${qty} pachete plătite`, `${unit} lei / pachet`, lei(unit * qty))
-        + (st.cap === "individual" ? `<p class="pb-pending">Design individual pe pălărie: <b>preț de confirmat</b> — se adaugă separat în ofertă.</p>` : "")
+        + (st.cap === "individual" ? `<p class="pb-pending">Design individual pe tocă: <b>preț de confirmat</b> — se adaugă separat în ofertă.</p>` : "")
         + `<p class="pb-dip">Diploma A4 este inclusă în preț.</p>`
         + (bonus ? bonusBox("Bonus: 1 pachet pentru diriginte", `${qty} pachete plătite + 1 pachet gratuit`)
           : `<p class="pb-hint">Bonus pentru diriginte de la ${C.outfitBonusMinQty} pachete plătite.</p>`);
-      $("[data-o-summary]").innerHTML = `<b>Alegerea voastră:</b> Robă ${esc(st.robe.name.toLowerCase())} · Eșarfă ${esc(st.scarf.name.toLowerCase())} (imprimare ${printWord(st.scarf)}) · ${st.badge === "cocarda" ? `Cocardă cu rozetă ${esc(st.rosette.name.toLowerCase())}` : "Insignă"} · Pălărie ${esc(st.robe.name.toLowerCase())} cu panglică ${esc(st.scarf.name.toLowerCase())}${st.cap === "common" ? ", design comun" : st.cap === "individual" ? ", design individual" : ""} · ${st.diploma === "catifea" ? "Diplomă pe catifea" : "Diplomă A4 inclusă"}`;
+      $("[data-o-summary]").innerHTML = `<b>Alegerea voastră:</b> Robă ${esc(st.robe.name.toLowerCase())} · Eșarfă ${esc(st.scarf.name.toLowerCase())} (imprimare ${printWord(st.scarf)}) · ${st.badge === "cocarda" ? `Cocardă cu rozetă ${esc(st.rosette.name.toLowerCase())}` : "Insignă"} · Tocă ${esc(st.robe.name.toLowerCase())} cu panglică ${esc(st.scarf.name.toLowerCase())}${st.cap === "common" ? ", design comun" : st.cap === "individual" ? ", design individual" : ""} · ${st.diploma === "catifea" ? "Diplomă pe catifea" : "Diplomă A4 inclusă"}`;
       return { qty, unit };
     }
     root.addEventListener("click", (e) => {
@@ -490,22 +490,22 @@
       const r = render();
       const inst = $("[data-o-inst]").value.trim(), cls = $("[data-o-class]").value.trim();
       const details = [
-        `Robă ${st.robe.name.toLowerCase()}, pălărie ${st.robe.name.toLowerCase()} cu panglică ${st.scarf.name.toLowerCase()}`,
+        `Robă ${st.robe.name.toLowerCase()}, tocă ${st.robe.name.toLowerCase()} cu panglică ${st.scarf.name.toLowerCase()}`,
         `Eșarfă ${st.scarf.name} (cod ${st.scarf.code}), imprimare ${printWord(st.scarf)}`,
         st.badge === "cocarda" ? `Cocardă, rozetă ${st.rosette.name.toLowerCase()}` : "Insignă",
-        st.cap === "common" ? "Design comun pe capac (+20 lei)" : st.cap === "individual" ? "Design individual pe capac — încărcat de fiecare elev în platformă" : "Pălărie fără personalizare",
+        st.cap === "common" ? "Design comun pe capac (+20 lei)" : st.cap === "individual" ? "Design individual pe capac — încărcat de fiecare elev în platformă" : "Tocă fără personalizare",
         st.cap === "common" && ($("[data-o-cap-email]").checked ? "Designul capacului: va fi trimis pe email" : "Designul capacului se trimite ulterior"),
         st.cap === "common" && $("[data-o-cap-text]").value.trim() && `Text pe capac: ${$("[data-o-cap-text]").value.trim()}`,
         st.diploma === "catifea" ? "Diplomă pe suport de catifea (+25 lei)" : "Diplomă A4 inclusă",
         [inst, cls, `Promoția ${yearOf(yearIn)}`].filter(Boolean).join(" · "),
       ].filter(Boolean);
       addToCart({ kind: "outfit", cat: "Vestimentație", title: `Ținută completă${st.badge === "cocarda" ? " cu cocardă" : " cu insignă"}`, details, qty: r.qty, unitPrice: r.unit, unit: "pachet", mode: "fixed",
-        bonusMin: C.outfitBonusMinQty, freeLabel: "pachet pentru diriginte", pending: st.cap === "individual" ? "Design individual pe pălărie — tarif de confirmat" : "" });
+        bonusMin: C.outfitBonusMinQty, freeLabel: "pachet pentru diriginte", pending: st.cap === "individual" ? "Design individual pe tocă — tarif de confirmat" : "" });
     });
     render();
   })();
 
-  /* ================= Pălărie (cumpărată separat) ================= */
+  /* ================= Tocă (cumpărată separat) ================= */
   (function initHat() {
     const root = $("[data-hat]");
     if (!root) return;
@@ -525,7 +525,7 @@
       const qty = clampInt($("[data-h-qty]").value, 1);
       const add = st.cap === "common" ? O.capCommonDesign : 0;
       const unit = D.singles.palarie + add;
-      const lines = [["Pălărie cu bentiță și ciucure cu anul", `${D.singles.palarie} lei / buc.`], add && ["Design comun pe capac", `+${add} lei / buc.`]].filter(Boolean);
+      const lines = [["Tocă cu bentiță și ciucure cu anul", `${D.singles.palarie} lei / buc.`], add && ["Design comun pe capac", `+${add} lei / buc.`]].filter(Boolean);
       $("[data-h-price]").innerHTML = priceBox(lines, st.cap === "individual" ? "Subtotal cunoscut" : "Total estimat", `${qty} bucăți`, `${qty} × ${unit} lei`, lei(unit * qty))
         + (st.cap === "individual" ? `<p class="pb-pending">Design individual: <b>preț de confirmat</b> — se adaugă separat în ofertă.</p>` : "");
       return { qty, unit };
@@ -538,8 +538,8 @@
     root.addEventListener("input", render);
     $("[data-h-add]").addEventListener("click", () => {
       const r = render();
-      addToCart({ kind: "single", cat: "Vestimentație — produse separate", title: "Pălărie de absolvire", unit: "buc.", mode: "fixed", qty: r.qty, unitPrice: r.unit,
-        details: [`Pălărie ${st.color.name.toLowerCase()}, panglică ${st.ribbon.name.toLowerCase()} (cod ${st.ribbon.code})`, `Medalion ${yearOf(yearIn)}`, st.cap === "common" ? "Design comun pe capac (+20 lei)" : st.cap === "individual" ? "Design individual pe capac" : "Fără personalizare pe capac"],
+      addToCart({ kind: "single", cat: "Vestimentație — produse separate", title: "Tocă de absolvire", unit: "buc.", mode: "fixed", qty: r.qty, unitPrice: r.unit,
+        details: [`Tocă ${st.color.name.toLowerCase()}, panglică ${st.ribbon.name.toLowerCase()} (cod ${st.ribbon.code})`, `Medalion ${yearOf(yearIn)}`, st.cap === "common" ? "Design comun pe capac (+20 lei)" : st.cap === "individual" ? "Design individual pe capac" : "Fără personalizare pe capac"],
         pending: st.cap === "individual" ? "Design individual pe capac — tarif de confirmat" : "" });
     });
     render();

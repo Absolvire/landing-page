@@ -15,13 +15,13 @@ Culoarea imprimării este stabilită pentru fiecare eșarfă, conform modelelor 
 
 ## Completează alegerea voastră
 
-![Pălărie cu panglică asortată](https://www.absolvire.ro/assets/img/palarie-visiniu.webp)
+![Tocă cu panglică asortată](https://www.absolvire.ro/assets/img/palarie-visiniu.webp)
 
-### Pălărie cu panglică asortată
+### Tocă cu panglică asortată
 
 În culorile eșarfei, cu ciucure și medalionul anului.
 
-[Configurează](https://www.absolvire.ro/palarie)
+[Configurează](https://www.absolvire.ro/toca)
 
 ![Insignă sau cocardă](https://www.absolvire.ro/assets/img/cocarda-visiniu.webp)
 

@@ -1,6 +1,6 @@
 # Ani de povești. *Amintiri în culorile voastre.*
 
-> Din 2002, albume de absolvire cu selecție online a fotografiilor, robe și pălării personalizate, festivități și baluri. Cere oferta clasei.
+> Din 2002, albume de absolvire cu selecție online a fotografiilor, robe de închiriat, toci și eșarfe personalizate, festivități și baluri.
 
 Pagina: https://www.absolvire.ro/  
 Actualizat: 2026-11-28
@@ -92,19 +92,19 @@ Personalizare tocă
 
 Un design comun pentru întreaga clasă sau o creație diferită pentru fiecare elev. Încarcă propriul design în platforma online și personalizează-ți toca de absolvire.
 
-- **Fără personalizare** Panglica, ciucurele și medalionul anului rămân cele ale pălăriei alese.
+- **Fără personalizare** Panglica, ciucurele și medalionul anului rămân cele ale tocii alese.
 
-- **Design comun al clasei** Aceeași grafică pentru tot grupul — **+20 lei / pălărie**.
+- **Design comun al clasei** Aceeași grafică pentru tot grupul — **+20 lei / tocă**.
 
 - **Design individual** Fiecare elev își încarcă fișierul în platformă — **preț de confirmat**.
 
-[Descoperă personalizarea](https://www.absolvire.ro/palarie)
+[Descoperă personalizarea](https://www.absolvire.ro/toca)
 
-![Pălărie neagră cu design comun al clasei](https://www.absolvire.ro/assets/img/palarie-negru-pers.webp)
+![Tocă de absolvire neagră cu design comun al clasei](https://www.absolvire.ro/assets/img/palarie-negru-pers.webp)
 
-![Pălărie albastră cu design comun al clasei](https://www.absolvire.ro/assets/img/palarie-albastru-pers.webp)
+![Tocă de absolvire albastră cu design comun al clasei](https://www.absolvire.ro/assets/img/palarie-albastru-pers.webp)
 
-![Pălărie vișinie cu design comun al clasei](https://www.absolvire.ro/assets/img/palarie-visiniu-pers.webp)
+![Tocă de absolvire vișinie cu design comun al clasei](https://www.absolvire.ro/assets/img/palarie-visiniu-pers.webp)
 
 Experiența Absolvire.ro
 
@@ -148,7 +148,7 @@ Absolvire.ro activează din 2002. De peste 20 de ani pregătim albume, vestiment
 
 ### Ce oferă Absolvire.ro?
 
-Albume de absolvire cu selecție online a fotografiilor, vestimentație de absolvire (robă închiriată, pălărie, eșarfă, insignă sau cocardă, diplomă), fotografii pentru diplomă, servicii pentru festivitate și bal, diplome, medalii și decoruri pentru parade — toate într-o singură cerere de ofertă.
+Albume de absolvire cu selecție online a fotografiilor, vestimentație de absolvire (robă închiriată, tocă, eșarfă, insignă sau cocardă, diplomă), fotografii pentru diplomă, servicii pentru festivitate și bal, diplome, medalii și decoruri pentru parade — toate într-o singură cerere de ofertă.
 
 ### Cât costă un album de absolvire?
 
@@ -156,7 +156,7 @@ Prețurile de referință sunt per elev, pentru minimum 15 albume contra cost: E
 
 ### Cât costă ținuta completă de absolvire?
 
-Ținuta completă (robă închiriată, pălărie, eșarfă, insignă și diplomă A4) costă 100 lei per elev; cu cocardă în loc de insignă, 110 lei.
+Ținuta completă (robă închiriată, tocă, eșarfă, insignă și diplomă A4) costă 100 lei per elev; cu cocardă în loc de insignă, 110 lei.
 
 ### Cum își aleg elevii fotografiile pentru album?
 
