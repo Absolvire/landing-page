@@ -1,4 +1,4 @@
-# Economy — 120 lei / elev
+# Album de absolvire Economy — 120 lei / elev
 
 > Albumul Economy: Copertă tip revistă, Pagini flexibile capsate, 1 fotografie / elev. Configurează coperta și cere oferta pentru clasa ta.
 
@@ -6,8 +6,6 @@ Pagina: https://www.absolvire.ro/album-economy
 Actualizat: 2026-11-28
 
 ![Album Economy — Coperta](https://www.absolvire.ro/assets/img/economy-cover.webp)
-
-Album de absolvire
 
 Revista clasei: format A4, ușor de răsfoit, la cel mai bun preț.
 

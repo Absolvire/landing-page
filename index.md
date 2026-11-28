@@ -1,4 +1,4 @@
-# Ani de povești. *Amintiri în culorile voastre.*
+# Albume de absolvire, robe și toci Promoția 2027 — Ani de povești. *Amintiri în culorile voastre.*
 
 > Din 2002, albume de absolvire cu selecție online a fotografiilor, robe de închiriat, toci și eșarfe personalizate, festivități și baluri.
 
@@ -6,8 +6,6 @@ Pagina: https://www.absolvire.ro/
 Actualizat: 2026-11-28
 
 ![Absolvenți în robe și eșarfe albastre, fotografiați la photo wall-ul Absolvire.ro](https://www.absolvire.ro/assets/img/photo-wall.webp)
-
-Promoția 2027
 
 Din 2002, albume de absolvire, vestimentație și evenimente pentru generația voastră — într-o singură cerere de ofertă.
 

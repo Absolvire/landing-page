@@ -1,4 +1,4 @@
-# Class — 260 lei / elev
+# Album de absolvire Class — 260 lei / elev
 
 > Albumul Class: Copertă personalizată, printată, Pagini groase lay-flat, 2 elevi / pagină. Configurează coperta și cere oferta pentru clasa ta.
 
@@ -6,8 +6,6 @@ Pagina: https://www.absolvire.ro/album-class
 Actualizat: 2026-11-28
 
 ![Album Class — Coperta](https://www.absolvire.ro/assets/img/class-cover.webp)
-
-Album de absolvire
 
 Copertă personalizată cu fotografia clasei și designul vostru.
 

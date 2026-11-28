@@ -1,11 +1,9 @@
-# Recunoștință, în formă de diplomă.
+# Diplome, medalii și plachete de absolvire — Recunoștință, în formă de diplomă.
 
 > Diplome personalizate A4 și pe suport de catifea, diplome tip mapă cu fotografie, medalii, trofee, plachete și Cheia Succesului.
 
 Pagina: https://www.absolvire.ro/premiere  
 Actualizat: 2026-11-28
-
-Premiere și diplome
 
 Diplome asortate eșarfei și identității clasei, mesaje ale dirigintelui, variante pentru profesori și premii pentru festivitate.
 

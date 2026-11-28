@@ -1,4 +1,4 @@
-# Ceremonie, premiere, amenajare și coordonare.
+# Organizarea festivității de absolvire — Ceremonie, premiere, amenajare și coordonare.
 
 > Servicii pentru festivitatea de absolvire: fotografie și filmare, decor cu baloane, sonorizare, scenă, scaune, photo wall, show de fumigene și prezentator.
 
@@ -6,8 +6,6 @@ Pagina: https://www.absolvire.ro/festivitati
 Actualizat: 2026-11-28
 
 ![Amenajare de festivitate cu photo wall Absolvire.ro, covor roșu și baloane](https://www.absolvire.ro/assets/img/photo-wall-2.webp)
-
-Festivitatea de absolvire
 
 Scenă și scaune, decor de scenă, locul de premiere cu mese și pupitru, covor roșu, photo corner-uri și photo wall-uri tematice, tunuri de confetti, baloane cu heliu și litere volumetrice luminoase.
 

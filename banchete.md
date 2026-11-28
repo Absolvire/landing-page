@@ -1,11 +1,9 @@
-# O seară pe care n-o uitați.
+# Balul de absolvire — O seară pe care n-o uitați.
 
 > Servicii pentru banchetul de absolvire: foto și video, DJ/MC, manager de eveniment, cabină foto, video 360, decor și lumini, meniu și momente speciale.
 
 Pagina: https://www.absolvire.ro/banchete  
 Actualizat: 2026-11-28
-
-Balul de absolvire
 
 Locație, meniu, muzică, decor, foto-video și coordonare. Serviciile se pot solicita individual sau reunite într-o ofertă de banchet.
 

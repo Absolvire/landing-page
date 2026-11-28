@@ -19,3 +19,7 @@ page: 404
     </div>
   </div>
 </section>
+<script>
+  // Adresele vechiului site aveau „/” la final (ex. /albume/): încearcă aceeași adresă fără „/”
+  (function () { var p = location.pathname; if (p.length > 1 && /\/$/.test(p)) location.replace(p.replace(/\/+$/, "") + location.search + location.hash); })();
+</script>

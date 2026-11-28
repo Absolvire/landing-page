@@ -1,4 +1,4 @@
-# Deluxe — 230 lei / elev
+# Album de absolvire Deluxe — 230 lei / elev
 
 > Albumul Deluxe: Copertă rigidă din catifea, Pagini flexibile broșate, Portret și semigrup. Configurează coperta și cere oferta pentru clasa ta.
 
@@ -6,8 +6,6 @@ Pagina: https://www.absolvire.ro/album-deluxe
 Actualizat: 2026-11-28
 
 ![Album Deluxe — Coperta](https://www.absolvire.ro/assets/img/deluxe-negru.webp)
-
-Album de absolvire
 
 Catifea în cinci nuanțe, cu anul promoției imprimat auriu.
 

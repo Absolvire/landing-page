@@ -44,6 +44,9 @@ code { font-size: .88em; background: rgba(0,0,0,.05); padding: .1em .35em; borde
 .skip:focus { position: fixed; top: 10px; left: 10px; z-index: 100; background: var(--wine); color: #fff; padding: 10px 16px; border-radius: 8px; }
 .wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
 .eyebrow { font: 600 .74rem/1.2 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--gold-text); margin: 0 0 .9rem; }
+/* H1 cu etichetă: cuvântul-cheie (mic, auriu) deasupra sloganului, în același <h1> */
+h1 > .eyebrow { display: block; }
+.studio-title > .eyebrow { flex-basis: 100%; }
 .kicker { font-family: var(--serif); font-style: italic; color: var(--gold-text); font-size: 1.15rem; margin: 0 0 .3rem; }
 .lead { font-size: 1.15rem; color: #3b332c; max-width: 44rem; }
 .note { color: var(--muted); font-size: .92rem; margin: 1.4rem 0 0; }

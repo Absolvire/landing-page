@@ -428,6 +428,9 @@ def page_graph(page, url, meta, qa, album=None):
             offers.append(of)
         g.append({"@type": "Service", "name": meta["h"], "provider": {"@id": f"{seo.SITE_URL}/#org"}, "areaServed": "RO",
                   "hasOfferCatalog": {"@type": "OfferCatalog", "name": meta["h"], "itemListElement": offers}})
+    if page in ("despre-noi", "contact"):
+        g.append({"@type": "AboutPage" if page == "despre-noi" else "ContactPage", "url": absu(url), "name": meta["h"],
+                  "inLanguage": "ro-RO", "about": {"@id": f"{seo.SITE_URL}/#org"}})
     if qa:
         g.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]})
     doc = json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False, indent=1)
@@ -506,6 +509,8 @@ def render(front, body, values, page_name, album=None):
     url = f"album-{album['id']}.html" if album else f"{page_name}.html"
     qa = seo.faq("album" if album else page_name, data, album)
     h1 = re.search(r"<h1[^>]*>(.*?)</h1>", body, re.S)
+    if h1:  # H1 cu etichetă (<span class="eyebrow">) → numele serviciului e eticheta, nu sloganul
+        h1 = re.search(r'<span class="eyebrow">(.*?)</span>', h1.group(1), re.S) or h1
     smeta = dict(smeta, h=re.sub(r"<[^>]+>", "", h1.group(1)).strip() if h1 else title)
 
     values = dict(values)
@@ -515,6 +520,9 @@ def render(front, body, values, page_name, album=None):
     values["description"] = escape(desc, quote=True)
     values["year"] = C["promoYear"]
     values["contact_html"] = contact_html()
+    values["founded"] = seo.FOUNDED
+    values["robe_colors"] = seo.or_list(r["name"].lower() for r in data["outfit"]["robes"])
+    values["scarf_count"] = len(data["outfit"]["scarves"])
     co = C.get("company", {})
     values.update({
         "company_name": e(co.get("name", seo.SITE_NAME)), "company_cif": e(co.get("cif", "")), "company_reg": e(co.get("regCom", "")),
@@ -593,15 +601,17 @@ REDIRECT_PAGE = """<!doctype html>
 """
 for old, new in seo.REDIRECTS.items():
     assert not (SRC / "pages" / f"{old}.html").exists(), f"{old}.html are și sursă, și trimitere"
-    (ROOT / f"{old}.html").write_text(REDIRECT_PAGE.format(
-        title=e(seo.PAGES[new]["title"]), canonical=e(absu(f"{new}.html")), target=e(new)), encoding="utf8")
+    stub = REDIRECT_PAGE.format(title=e(seo.PAGES[new]["title"]), canonical=e(absu(f"{new}.html")), target=e(f"/{new}"))
+    (ROOT / f"{old}.html").write_text(stub, encoding="utf8")
+    (ROOT / old).mkdir(exist_ok=True)
+    (ROOT / old / "index.html").write_text(stub, encoding="utf8")  # „/veche/”, cu bară la final
     (ROOT / md_name(f"{old}.html")).unlink(missing_ok=True)
 
 # ------------------------------------------------------------------ sitemap, robots, llms.txt
 order = ["index.html", "albume.html"] + [f"album-{a['id']}.html" for a in data["albums"]] + [
     "vestimentatie.html", "toca.html", "esarfa.html", "insigna-cocarda.html", "pachete.html",
     "foto-video.html", "festivitati.html", "banchete.html", "premiere.html", "parade.html", "promotii.html",
-    "termeni-si-conditii.html", "politica-de-confidentialitate.html"]
+    "despre-noi.html", "contact.html", "termeni-si-conditii.html", "politica-de-confidentialitate.html"]
 indexable = {u: (t, d, m, q) for u, t, d, m, q in index_entries if not m.get("noindex") and not m.get("unlisted")}
 urls = [u for u in order if u in indexable] + sorted(u for u in indexable if u not in order)
 
@@ -651,6 +661,8 @@ llms += [
     f"- [Promoții]({mdu('promotii.html')})",
     "",
     "## Contact",
+    f"- [Despre noi]({mdu('despre-noi.html')}): cine suntem, ce facem și cum lucrăm, din {seo.FOUNDED}.",
+    f"- [Contact]({mdu('contact.html')}): telefon, email și datele firmei.",
     f"Cererile de ofertă se trimit din site (pagina [Cererea mea]({mdu('cerere.html')})) sau direct:",
 ] + ([f"- Firma: {C['company']['name']}, {C['company']['city']}, {C['company']['region']}, {C['company']['street']} · CIF {C['company']['cif']} · {C['company']['regCom']}"] if C.get("company") else []) + ([f"- Telefon: {C['contact']['phone']}"] if C["contact"].get("phone") else []) + (
     [f"- Email: {C['contact']['email']}"] if C["contact"].get("email") else []) + [

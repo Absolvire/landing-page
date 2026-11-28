@@ -1,4 +1,4 @@
-# Elite — 320 lei / elev
+# Album de absolvire Elite — 320 lei / elev
 
 > Albumul Elite: Catifea cu inserție personalizată, Pagini lay-flat, Pagină proprie cu 3 fotografii. Configurează coperta și cere oferta pentru clasa ta.
 
@@ -6,8 +6,6 @@ Pagina: https://www.absolvire.ro/album-elite
 Actualizat: 2026-11-28
 
 ![Album Elite — Coperta](https://www.absolvire.ro/assets/img/elite-bej.webp)
-
-Album de absolvire
 
 Catifea neagră și bandă marmorată în culoarea clasei.
 

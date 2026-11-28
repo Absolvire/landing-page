@@ -1,11 +1,9 @@
-# Totul pentru clasa voastră, într-o singură ofertă.
+# Pachete de absolvire: ținută + album — Totul pentru clasa voastră, într-o singură ofertă.
 
 > Combinați ținuta completă de absolvire cu albumul ales și primiți o ofertă personalizată pentru clasă.
 
 Pagina: https://www.absolvire.ro/pachete  
 Actualizat: 2026-11-28
-
-Pachete vestimentație + album
 
 Combinați ținuta completă cu albumul ales. Pachetele complete nu au preț public — echipa vă transmite oferta după numărul de elevi și configurația aleasă.
 

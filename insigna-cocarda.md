@@ -1,4 +1,4 @@
-# Insignă sau cocardă
+# Insigna și cocarda de absolvire
 
 > Insignă personalizată (5 lei/buc.) sau cocardă cu rozetă textilă (15 lei/buc.), cu denumirea, sigla instituției și anul promoției.
 

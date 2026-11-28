@@ -24,6 +24,11 @@ for page in sorted(ROOT.glob('*.html')):
     md = page.with_suffix('.md')  # versiunea Markdown a paginii (README.md nu e pagină, nu se publică)
     if md.is_file():
         shutil.copy2(md, DIST / md.name)
+# Trimiterile adreselor vechi cu „/” final (<veche>/index.html, generate din REDIRECTS)
+for stub in sorted(ROOT.glob('*/index.html')):
+    if 'http-equiv="refresh"' in stub.read_text(encoding='utf8'):
+        (DIST / stub.parent.name).mkdir()
+        shutil.copy2(stub, DIST / stub.parent.name / 'index.html')
 for name in PUBLIC_FILES:
     shutil.copy2(ROOT / name, DIST / name)
 shutil.copytree(ROOT / 'assets', DIST / 'assets', ignore=shutil.ignore_patterns('.DS_Store', '*.psd'))

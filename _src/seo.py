@@ -36,6 +36,8 @@ PAGES = {
     "promotii": {"title": "Promoții pentru absolvenți | Absolvire.ro", "img": "assets/img/velvet-int-3.webp", "crumbs": [("Promoții", "promotii.html")]},
     "termeni-si-conditii": {"title": "Termeni și condiții | Absolvire.ro", "img": "assets/img/photo-wall.webp", "crumbs": [("Termeni și condiții", "termeni-si-conditii.html")]},
     "politica-de-confidentialitate": {"title": "Politica de confidențialitate | Absolvire.ro", "img": "assets/img/photo-wall.webp", "crumbs": [("Politica de confidențialitate", "politica-de-confidentialitate.html")]},
+    "despre-noi": {"title": "Despre noi: albume și robe din 2002 | Absolvire.ro", "img": "assets/img/photo-wall.webp", "crumbs": [("Despre noi", "despre-noi.html")]},
+    "contact": {"title": "Contact: albume, robe și toci de absolvire | Absolvire.ro", "img": "assets/img/photo-wall-2.webp", "crumbs": [("Contact", "contact.html")]},
     "cerere": {"title": "Cererea mea | Absolvire.ro", "img": "assets/img/photo-wall.webp", "crumbs": [("Cererea mea", "cerere.html")]},
     # GitHub Pages o afișează pentru orice adresă inexistentă, inclusiv în subfoldere: <base> ține
     # linkurile și resursele relative la rădăcina site-ului. Nu apare în sitemap, llms.txt sau Markdown.
@@ -46,7 +48,22 @@ PAGES = {
 
 # Adrese mutate: pagina veche rămâne ca trimitere (meta refresh + canonical) spre cea nouă,
 # ca linkurile și rezultatele de căutare existente să nu ducă la 404. GitHub Pages nu are 301.
-REDIRECTS = {"palarie": "toca"}
+# Build-ul scrie <veche>.html și <veche>/index.html (vechiul site WordPress folosea „/adresa/”).
+# Nu pune aici o adresă care are deja pagină (ex. albume, contact): <veche>/index.html ar intra
+# în buclă cu pagina; „/albume/” e tratată de 404.html, care încearcă adresa fără „/” final.
+REDIRECTS = {
+    "palarie": "toca",
+    # vechiul site WordPress (2021–2023) și cel din 2011
+    "robe-si-esarfe": "vestimentatie",
+    "robe-absolvire": "vestimentatie",
+    "diplome-si-accesorii": "premiere",
+    "festivitati-si-baluri": "festivitati",
+    "agenda-festivitatii-de-absolvire": "festivitati",
+    "baluri-absolvire": "banchete",
+    "albume-absolvire": "albume",
+    "galerie-foto-video": "foto-video",
+    "prelucrarea-datelor-cu-caracter-personal": "politica-de-confidentialitate",
+}
 
 
 def album_page(a):
@@ -217,6 +234,13 @@ def faq(page, data, album=None):
              "Ținuta completă de absolvire și albumul clasei ales dintre modelele Economy, Velvet, Deluxe, Class sau Elite, cu ședința foto aferentă."),
             ("Pachetul are preț public?",
              "Nu. Pachetele complete se ofertează personalizat, după numărul de elevi și configurația aleasă."),
+        ]
+    if page == "contact":
+        return [
+            ("Cum cer o ofertă pentru clasă?",
+             "Adăugați pe site produsele și serviciile dorite în „Cererea mea” și trimiteți cererea cu datele de contact. Echipa Absolvire.ro revine cu oferta, disponibilitatea, programarea și livrarea."),
+            common["transport"],
+            common["ferm"],
         ]
     if page == "promotii":
         return [

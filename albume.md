@@ -1,11 +1,9 @@
-# Albumul vostru începe cu o alegere.
+# Albume de absolvire — Albumul vostru începe cu o alegere.
 
 > Compară modelele de albume de absolvire: dimensiune, copertă, pagini, fotografii incluse și prețuri de referință pentru minimum 15 albume.
 
 Pagina: https://www.absolvire.ro/albume  
 Actualizat: 2026-11-28
-
-Albume de absolvire
 
 Cinci modele, de la revista clasei până la albumul lay-flat de catifea. Fiecare elev își alege online fotografiile pentru pagina sa.
 

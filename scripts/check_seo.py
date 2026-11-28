@@ -36,7 +36,7 @@ def check():
     for name, f, indexable in site:
         s = f.read_text(encoding='utf8')
         # Adresă mutată (_src/seo.py REDIRECTS): doar trimitere spre pagina nouă, cu canonical spre ea
-        refresh = re.search(r'<meta http-equiv="refresh" content="0; url=([\w-]+)">', s)
+        refresh = re.search(r'<meta http-equiv="refresh" content="0; url=/?([\w-]+)">', s)
         if refresh:
             target = refresh.group(1) + '.html'
             assert (DIST / target).is_file() and target != name, (f, 'trimitere spre o pagină inexistentă')
@@ -121,6 +121,11 @@ def check():
                     assert u.fragment in parsed[target].ids, (f, a[k])
 
     site = [x for x in site if x[1].resolve() not in redirects]
+    for stub in DIST.glob('*/index.html'):  # varianta cu „/” final a fiecărei trimiteri
+        s = stub.read_text(encoding='utf8')
+        assert (DIST / (stub.parent.name + '.html')).resolve() in redirects, (stub, 'folder fără trimiterea pereche')
+        target = re.search(r'<meta http-equiv="refresh" content="0; url=/([\w-]+)">', s)
+        assert target and (DIST / (target.group(1) + '.html')).is_file(), (stub, 'trimitere spre o pagină inexistentă')
     assert len(set(titles)) == len(site) and len(set(descriptions)) == len(site), 'titluri sau descrieri duplicate'
     urls = [x.text for x in ET.parse(DIST / 'sitemap.xml').findall('.//{*}loc')]
     assert set(urls) == {page_url(name) for name, _, idx in site if idx and name != '404.html'}, 'sitemap.xml nu corespunde paginilor indexabile'
