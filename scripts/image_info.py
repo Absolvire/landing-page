@@ -1,4 +1,5 @@
-"""Read JPEG/PNG/WebP dimensions using only the Python standard library."""
+"""Read JPEG/PNG/WebP dimensions (and the viewBox of SVGs) using only the Python standard library."""
+import re
 import struct
 
 
@@ -27,6 +28,13 @@ def image_size(path):
             return struct.unpack('>II', signature[16:24])
         if signature[:4] == b'RIFF' and signature[8:12] == b'WEBP':
             return _webp_size(f)
+        head = signature + f.read(488)
+        if b'<svg' in head:
+            m = re.search(rb'viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"', head)
+            if not m:
+                raise ValueError(f'SVG without viewBox: {path}')
+            return float(m.group(1)), float(m.group(2))
+        f.seek(24)
         if signature[:2] != b'\xff\xd8':
             raise ValueError(f'Unsupported image: {path}')
         f.seek(2)
