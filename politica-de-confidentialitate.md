@@ -3,7 +3,7 @@
 > Cum prelucrează Absolvire.ro datele din cererea de ofertă și din formularul de contact: ce colectăm, de ce, cât timp le păstrăm și ce drepturi aveți.
 
 Pagina: https://www.absolvire.ro/politica-de-confidentialitate  
-Actualizat: 2026-11-28
+Actualizat: 2026-11-29
 
 Informații legale
 

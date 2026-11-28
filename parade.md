@@ -3,7 +3,7 @@
 > Steaguri personalizate, pancarte, mini-bannere cu suport de lemn, panouri de promoție, litere și cifre luminoase și proiecte speciale de decor.
 
 Pagina: https://www.absolvire.ro/parade  
-Actualizat: 2026-11-28
+Actualizat: 2026-11-29
 
 Pancarte PVC imprimate policrom, bannere cu mânere pentru parade, panouri de promoție, litere volumetrice și litere sau cifre luminoase.
 

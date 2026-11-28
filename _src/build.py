@@ -14,6 +14,7 @@
 
 Rulare (din folderul landing-page):  python3 _src/build.py
 """
+import base64
 import datetime as dt
 import json
 import pathlib
@@ -474,11 +475,26 @@ def seo_head(page_key, url, meta, title, desc, robots_noindex):
 
 
 # ------------------------------------------------------------------ randare pagini
+SMALL_FONT_BYTES = 4096
+
+
+def _embed_small_font(m):
+    """Fonturile foarte mici (ex. Manrope 800, ~1,7 KB, doar pentru semnătura din subsol) intră direct în CSS,
+    ca data: URI: altfel ar fi o cerere separată în lanțul critic al fiecărei pagini, pentru câțiva KB.
+    Fonturile mari rămân fișiere (se descarcă o dată și se pot prelua din cache)."""
+    font = ROOT / m.group(1)
+    data = font.read_bytes()
+    if len(data) > SMALL_FONT_BYTES:
+        return m.group(0)
+    return f'url("data:font/woff2;base64,{base64.b64encode(data).decode()}")'
+
+
 def inline_css():
     """assets/css/style.css, fără comentarii și spații de început de rând, cu căile relative la pagină."""
     css = (ROOT / "assets/css/style.css").read_text(encoding="utf8")
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
     css = re.sub(r'url\((["\']?)\.\./', r'url(\1assets/', css)  # ../img/x → assets/img/x
+    css = re.sub(r'url\("(assets/fonts/[^"]+\.woff2)"\)', _embed_small_font, css)
     css = " ".join(line.strip() for line in css.splitlines() if line.strip())
     assert "</style" not in css
     return css

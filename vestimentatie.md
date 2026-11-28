@@ -3,7 +3,7 @@
 > Închiriere robe de absolvire negre, albastre sau vișinii, cu tocă, eșarfă personalizată, insignă sau cocardă și diplomă A4 incluse: 100 lei/elev.
 
 Pagina: https://www.absolvire.ro/vestimentatie  
-Actualizat: 2026-11-28
+Actualizat: 2026-11-29
 
 Robă închiriată + tocă + eșarfă + insignă + **diplomă A4**
 

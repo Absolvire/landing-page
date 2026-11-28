@@ -3,7 +3,7 @@
 > Din 2002, albume de absolvire cu selecție online a fotografiilor, robe de închiriat, toci și eșarfe personalizate, festivități și baluri.
 
 Pagina: https://www.absolvire.ro/  
-Actualizat: 2026-11-28
+Actualizat: 2026-11-29
 
 ![Absolvenți în robe și eșarfe albastre, fotografiați la photo wall-ul Absolvire.ro](https://www.absolvire.ro/assets/img/photo-wall.webp)
 

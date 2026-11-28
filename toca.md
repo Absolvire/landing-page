@@ -3,7 +3,7 @@
 > Toca de absolvire (pălăria cu capac pătrat) cu bentiță colorată și ciucure cu anul promoției, 50 lei. Neagră, albastră sau vișinie, cu design comun pe capac.
 
 Pagina: https://www.absolvire.ro/toca  
-Actualizat: 2026-11-28
+Actualizat: 2026-11-29
 
 Toca ta. Designul tău.
 

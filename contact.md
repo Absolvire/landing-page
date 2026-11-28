@@ -3,7 +3,7 @@
 > Contact Absolvire.ro: telefon, email și formular pentru albume de absolvire, robe, toci, eșarfe și festivități. Răspundem claselor din toată țara.
 
 Pagina: https://www.absolvire.ro/contact  
-Actualizat: 2026-11-28
+Actualizat: 2026-11-29
 
 Scrieți-ne prin formularul de mai jos, la telefon sau pe email. Pentru o ofertă completă, alegeți produsele pe site și trimiteți cererea clasei.
 
