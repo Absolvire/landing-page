@@ -608,6 +608,10 @@ def fill(text, values):
     return re.sub(r"\{\{(\w+)\}\}", lambda m: str(values.get(m.group(1), m.group(0))), text)
 
 
+ITALIC_ABOVE_FOLD = {"toca", "esarfa", "insigna-cocarda"}
+ITALIC_PRELOAD = '<link rel="preload" href="assets/fonts/playfair-display-italic.woff2" as="font" type="font/woff2" crossorigin>'
+
+
 def render(front, body, values, page_name, album=None):
     smeta = seo.album_page(album) if album else seo.PAGES[page_name]
     title = smeta["title"]
@@ -626,6 +630,10 @@ def render(front, body, values, page_name, album=None):
     values["title"] = escape(title, quote=True)
     values["description"] = escape(desc, quote=True)
     values["year"] = C["promoYear"]
+    # Playfair italic apare sus pe aceste pagini (H1-ul albumelor, rândul de deasupra titlului la toca,
+    # eșarfă, insignă/cocardă): se preîncarcă, ca titlul să nu apară întâi cu fontul de rezervă.
+    # Pe celelalte pagini italicul e mai jos sau lipsește și se descarcă doar când e nevoie.
+    values["font_preload"] = ("\n  " + ITALIC_PRELOAD) if (album or page_name in ITALIC_ABOVE_FOLD) else ""
     values["contact_html"] = contact_html()
     values["founded"] = seo.FOUNDED
     values["robe_colors"] = seo.or_list(r["name"].lower() for r in data["outfit"]["robes"])
