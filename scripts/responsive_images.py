@@ -27,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from image_info import image_size  # noqa: E402
 from seo import ROOT, SRC  # noqa: E402
 
-WIDTHS = (480, 800)          # lățimile variantelor
+WIDTHS = (480, 800, 1200)    # lățimile variantelor
 MIN_WIDTH = 600              # imaginile mai înguste nu primesc variante
 VIEWPORTS = {"m": 412, "d": 1350, "w": 1920}
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -146,8 +146,11 @@ def measure(chrome):
     out = {}
     for src, v in sorted(sizes.items()):
         mob = min(100, -(-v.get("m", VIEWPORTS["m"]) * 100 // VIEWPORTS["m"]))   # % din lățimea ecranului
-        desk = max(v.get("d", 0), v.get("w", 0)) or VIEWPORTS["w"]              # px pe desktop
-        out[src] = f"(max-width: 760px) {mob}vw, {desk}px"
+        d, w = v.get("d", 0), v.get("w", 0)
+        desk = max(d, w) or VIEWPORTS["w"]                                        # px pe desktop
+        # laptop (până la 1350 px) separat de ecranele late, dacă imaginea e mult mai mică acolo
+        mid = f"(max-width: {VIEWPORTS['d']}px) {d}px, " if d and d < desk * 0.85 else ""
+        out[src] = f"(max-width: 760px) {mob}vw, {mid}{desk}px"
     (SRC / "image_sizes.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf8")
     print(f"Dimensiuni măsurate pentru {len(out)} imagini → _src/image_sizes.json")
 

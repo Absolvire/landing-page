@@ -49,7 +49,7 @@ un link intern are „.html”.
   ```
 
   Scriptul (are nevoie de Python 3 și Node) regenerează fișierele `.html` și `.md` din rădăcină, `sitemap.xml`, `robots.txt` și `llms.txt`. Nu edita direct fișierele generate, pentru că se suprascriu la următorul build.
-- **Stiluri**: `assets/css/style.css`. **Logică**: `assets/js/app.js`.
+- **Stiluri**: `assets/css/style.css`. **Logică**: `assets/js/app.js`. Paginile nu le încarcă direct: build-ul pune în fiecare pagină doar regulile CSS de care are nevoie și scrie `assets/js/site.min.js` (`data.js` + `app.js`, fără comentarii și indentare). După orice modificare în aceste fișiere rulează build-ul (îl rulează și hook-ul de commit).
 - **Hook la commit**: `.githooks/pre-commit` rulează `_src/build.py` înainte de fiecare commit și adaugă fișierele generate în același commit, ca site-ul publicat din `main` să fie mereu la zi. Se activează o singură dată în fiecare clonă:
 
   ```bash
@@ -63,7 +63,7 @@ un link intern are „.html”.
 - `assets/img/`: imaginile clientului convertite în WebP.
 - `cocarda-<culoare>.webp`: fotografia reală a cocardei, cu rozeta recolorată pentru fiecare culoare din paletă și cu insigna reală (din prototipul `coduri html`) în centru.
 - Eșarfa din previzualizare este fotografia reală a eșarfei albe, colorată prin mască CSS.
-- **Imagini responsive**: imaginile mari din pagini au variante `<nume>-480.webp` și `<nume>-800.webp`, iar build-ul le pune în `srcset` / `sizes` (lățimile afișate sunt în `_src/image_sizes.json`). După ce adaugi sau schimbi o imagine mare într-o pagină, rulează `python3 _src/build.py`, apoi `python3 scripts/responsive_images.py` (are nevoie de `cwebp` și Google Chrome), apoi din nou `python3 _src/build.py`. `check_assets.py` oprește publicarea dacă rămân variante nefolosite.
+- **Imagini responsive**: imaginile mari din pagini au variante `<nume>-480.webp`, `<nume>-800.webp` și, pentru cele de peste 1.330 px, `<nume>-1200.webp`, iar build-ul le pune în `srcset` / `sizes` (lățimile afișate sunt în `_src/image_sizes.json`). După ce adaugi sau schimbi o imagine mare într-o pagină, rulează `python3 _src/build.py`, apoi `python3 scripts/responsive_images.py` (are nevoie de `cwebp` și Google Chrome), apoi din nou `python3 _src/build.py`. `check_assets.py` oprește publicarea dacă rămân variante nefolosite.
 - **Fonturi**: Inter, Playfair Display și Manrope sunt găzduite local în `assets/fonts/` (licență OFL), reduse la caracterele folosite pe site, cu declarațiile `@font-face` la începutul `style.css`. Fără cereri către Google Fonts.
 
 ## Performanță și accesibilitate (Lighthouse)
@@ -73,7 +73,11 @@ Toate paginile sunt verificate cu Lighthouse pe mobil și desktop (performanță
 - imagini responsive, cu `width`/`height` pe fiecare `<img>` (fără salturi de pagină) și `fetchpriority="high"` pe imaginea principală;
 - conținutul de catalog e scris în HTML de build, iar `app.js` nu îl mai re-randează la încărcare;
 - auriul pentru text e `--gold-text` (contrast ≥ 4.5:1); `--gold` rămâne pentru linii și borduri;
-- butoanele doar cu pictogramă au nume accesibil, zonele de atingere au minimum 24 × 24 px, titlurile respectă ordinea h1 → h2 → h3.
+- butoanele doar cu pictogramă au nume accesibil, zonele de atingere au minimum 24 × 24 px, titlurile respectă ordinea h1 → h2 → h3;
+- CSS-ul din pagină conține doar regulile folosite de pagină sau de `app.js` (`_src/minify.py`), iar JavaScript-ul vine într-un singur fișier micșorat;
+- Google Tag Manager se încarcă după afișarea paginii sau la prima interacțiune (`_src/partials/layout.html`), nu în timpul încărcării.
+
+Ce nu se poate rezolva din cod: GitHub Pages trimite toate fișierele cu `Cache-Control: max-age=600` (10 minute), deci Lighthouse semnalează „Use efficient cache lifetimes”. Pentru un cache mai lung e nevoie de un CDN în față (de exemplu Cloudflare, cu o regulă de cache pentru `/assets/`) și de nume de fișiere versionate.
 
 ## De completat înainte de publicare
 

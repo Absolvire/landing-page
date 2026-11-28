@@ -26,6 +26,7 @@ SRC = pathlib.Path(__file__).resolve().parent
 ROOT = SRC.parent
 sys.path.insert(0, str(SRC))
 import seo  # noqa: E402
+import minify  # noqa: E402
 from md import page_markdown  # noqa: E402
 
 data = json.loads(subprocess.check_output([
@@ -56,7 +57,7 @@ _DIMS = {}
 
 # Imagini responsive: variantele <nume>-480/-800.webp și lățimile afișate (sizes) vin din
 # scripts/responsive_images.py; fără ele, <img> rămâne doar cu src.
-VARIANT_WIDTHS = (480, 800)
+VARIANT_WIDTHS = (480, 800, 1200)
 _SIZES_FILE = SRC / "image_sizes.json"
 IMAGE_SIZES = json.loads(_SIZES_FILE.read_text(encoding="utf8")) if _SIZES_FILE.is_file() else {}
 
@@ -484,6 +485,20 @@ def inline_css():
 
 
 INLINE_CSS = inline_css()
+CSS_MARKER = "/*@inline-css@*/"
+
+# JavaScript: data.js + app.js într-un singur fișier micșorat (o cerere în loc de două). Sursele rămân
+# cele de editat; assets/js/site.min.js se regenerează la fiecare build.
+DATA_JS = (ROOT / "assets/js/data.js").read_text(encoding="utf8")
+APP_JS = (ROOT / "assets/js/app.js").read_text(encoding="utf8")
+_data_min = minify.strip_js(DATA_JS)
+_check = "global.window={};eval(require('fs').readFileSync(0,'utf8'));process.stdout.write(JSON.stringify(window.ABS))"
+assert json.loads(subprocess.check_output(["node", "-e", _check], input=_data_min, text=True)) == data, \
+    "data.js micșorat nu dă aceleași date"
+(ROOT / "assets/js/site.min.js").write_text(
+    "/* Generat de _src/build.py din assets/js/data.js + assets/js/app.js — nu edita aici. */\n"
+    + _data_min + ";\n" + minify.strip_js(APP_JS), encoding="utf8")
+subprocess.run(["node", "--check", str(ROOT / "assets/js/site.min.js")], check=True)
 
 
 def parse(text):
@@ -540,13 +555,17 @@ def render(front, body, values, page_name, album=None):
         header = header.replace(f'data-nav="{nav}"', f'data-nav="{nav}" aria-current="page"')
     page = partials["layout"].replace("{{header}}", header).replace("{{footer}}", partials["footer"])
     # CSS-ul e scris direct în pagină: prima afișare nu mai așteaptă o cerere separată pentru style.css
-    page = page.replace('<link rel="stylesheet" href="assets/css/style.css">', f"<style>{INLINE_CSS}</style>")
+    page = page.replace('<link rel="stylesheet" href="assets/css/style.css">', f"<style>{CSS_MARKER}</style>")
     page = page.replace("{{body}}", body + faq_section(qa))
     for name, html in partials.items():
         if name not in ("layout", "header", "footer"):
             values.setdefault(name, html)
     page = fill(fill(page, values), values)
-    return img_dims(prerender(page, album)), url, title, desc, smeta, qa
+    html = img_dims(prerender(page, album))
+    # CSS-ul paginii: doar regulile care pot folosi clasele din pagină sau din JavaScript
+    used, prefixes = minify.used_tokens(html, DATA_JS + APP_JS)
+    html = html.replace(CSS_MARKER, minify.purge_css(INLINE_CSS, used, prefixes))
+    return html, url, title, desc, smeta, qa
 
 
 def write_md(html, url, title, desc, smeta):

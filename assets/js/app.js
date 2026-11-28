@@ -57,7 +57,7 @@
   }
   const header = $(".site-header");
   const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
-  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true }); requestAnimationFrame(onScroll); // nu forța un reflow la pornire
 
   // Steppere numerice (− / +)
   document.addEventListener("click", (e) => {
@@ -175,7 +175,7 @@
   updateBadge();
 
   /* ================= Acord cookie-uri (Google Analytics prin GTM) =================
-     GTM se încarcă mereu din <head> (layout.html), cu Consent Mode; aici doar banner-ul, „Setări cookie” și actualizarea acordului. */
+     GTM se încarcă din <head> (layout.html), după afișarea paginii, cu Consent Mode; aici doar banner-ul, „Setări cookie” și actualizarea acordului. */
   (function initConsent() {
     const box = $("[data-consent]");
     if (!box) return;

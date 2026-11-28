@@ -16,8 +16,21 @@
     } catch (e) {}
     gtag('js', new Date());
     dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    /* GTM se încarcă după afișarea paginii (sau la prima interacțiune), ca să nu întârzie încărcarea.
+       Evenimentele puse până atunci în dataLayer sunt trimise la încărcare. */
+    (function () {
+      var done = false, evs = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+      function load() {
+        if (done) return; done = true;
+        evs.forEach(function (e) { removeEventListener(e, load, true); });
+        var s = document.createElement('script'); s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-PLP5SH8C';
+        document.head.appendChild(s);
+      }
+      evs.forEach(function (e) { addEventListener(e, load, {capture: true, passive: true, once: true}); });
+      addEventListener('load', function () { (window.requestIdleCallback || function (f) { setTimeout(f, 1); })(load, {timeout: 2500}); });
+    })();
   </script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLP5SH8C"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{title}}</title>
   <meta name="description" content="{{description}}">
@@ -47,7 +60,6 @@
     <button class="btn btn-sm btn-primary" type="button" data-consent-choice="granted">Accept</button>
   </div>
 </section>
-<script src="assets/js/data.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="assets/js/site.min.js"></script>
 </body>
 </html>

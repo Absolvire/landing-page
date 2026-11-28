@@ -36,12 +36,12 @@ for a in albums:
         referenced.add(variant)
 # variantele responsive (-480/-800) ale unei imagini folosite contează ca folosite
 for img in list(referenced):
-    for w in (480, 800):
+    for w in (480, 800, 1200):
         variant = re.sub(r'\.webp$', f'-{w}.webp', img)
         if variant != img and (root / variant).is_file() and img.endswith('.webp'):
             referenced.add(variant)
 # fișierele de cod sunt incluse de toate paginile
-referenced |= {'assets/css/style.css', 'assets/js/data.js', 'assets/js/app.js'}
+referenced |= {'assets/css/style.css', 'assets/js/data.js', 'assets/js/app.js', 'assets/js/site.min.js'}
 
 actual = {p.relative_to(root).as_posix() for p in (root / 'assets').rglob('*') if p.is_file()}
 assert not referenced - actual, f'Missing assets: {sorted(referenced - actual)}'
