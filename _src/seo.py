@@ -38,7 +38,9 @@ PAGES = {
     "politica-de-confidentialitate": {"title": "Politica de confidențialitate | Absolvire.ro", "img": "assets/img/photo-wall.webp", "crumbs": [("Politica de confidențialitate", "politica-de-confidentialitate.html")]},
     "despre-noi": {"title": "Despre noi: albume și robe din 2002 | Absolvire.ro", "img": "assets/img/photo-wall.webp", "crumbs": [("Despre noi", "despre-noi.html")]},
     "contact": {"title": "Contact: albume, robe și toci de absolvire | Absolvire.ro", "img": "assets/img/photo-wall-2.webp", "crumbs": [("Contact", "contact.html")]},
-    "cerere": {"title": "Cererea mea | Absolvire.ro", "img": "assets/img/photo-wall.webp", "crumbs": [("Cererea mea", "cerere.html")]},
+    "cerere": {"title": "Cererea mea | Absolvire.ro", "img": "assets/img/photo-wall.webp", "crumbs": [("Cererea mea", "cerere.html")],
+               # Coșul fiecărui vizitator, gol pentru Google: nu are ce căuta în rezultate.
+               "noindex": True},
     # GitHub Pages o afișează pentru orice adresă inexistentă, inclusiv în subfoldere: <base> ține
     # linkurile și resursele relative la rădăcina site-ului. Nu apare în sitemap, llms.txt sau Markdown.
     "404": {"title": "Pagina nu a fost găsită | Absolvire.ro", "img": "assets/img/photo-wall.webp",

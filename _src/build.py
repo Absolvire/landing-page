@@ -923,9 +923,21 @@ order = ["index.html", "albume.html"] + [f"album-{a['id']}.html" for a in data["
 indexable = {u: (t, d, m, q) for u, t, d, m, q in index_entries if not m.get("noindex") and not m.get("unlisted")}
 urls = [u for u in order if u in indexable] + sorted(u for u in indexable if u not in order)
 
+def lastmod(page):
+    """Data ultimei modificări reale a paginii: data commitului care a schimbat-o, sau azi dacă
+    fișierul generat diferă de cel din HEAD. Google ignoră <lastmod> dacă se schimbă la fiecare build."""
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+    if git("diff", "--quiet", "HEAD", "--", page).returncode == 0:
+        date = git("log", "-1", "--format=%cs", "--", page).stdout.strip()
+        if date:
+            return date
+    return TODAY
+
+
 (ROOT / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + "".join(f"  <url><loc>{absu(u)}</loc><lastmod>{TODAY}</lastmod><priority>{'1.0' if u == 'index.html' else '0.8' if u.startswith(('album', 'vestim')) else '0.6'}</priority></url>\n" for u in urls)
+    + "".join(f"  <url><loc>{absu(u)}</loc><lastmod>{lastmod(u)}</lastmod><priority>{'1.0' if u == 'index.html' else '0.8' if u.startswith(('album', 'vestim')) else '0.6'}</priority></url>\n" for u in urls)
     + "</urlset>\n", encoding="utf8")
 
 (ROOT / "robots.txt").write_text(
@@ -973,7 +985,7 @@ llms += [
     "## Contact",
     f"- [Despre noi]({mdu('despre-noi.html')}): cine suntem, ce facem și cum lucrăm, din {seo.FOUNDED}.",
     f"- [Contact]({mdu('contact.html')}): telefon, email și datele firmei.",
-    f"Cererile de ofertă se trimit din site (pagina [Cererea mea]({mdu('cerere.html')})) sau direct:",
+    f"Cererile de ofertă se trimit din site (pagina [Cererea mea]({absu('cerere.html')})) sau direct:",
 ] + ([f"- Firma: {C['company']['name']}, {C['company']['city']}, {C['company']['region']}, {C['company']['street']} · CIF {C['company']['cif']} · {C['company']['regCom']}"] if C.get("company") else []) + ([f"- Telefon: {C['contact']['phone']}"] if C["contact"].get("phone") else []) + (
     [f"- Email: {C['contact']['email']}"] if C["contact"].get("email") else []) + [
     "",
