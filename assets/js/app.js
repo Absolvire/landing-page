@@ -744,13 +744,21 @@
     err.hidden = true;
     return true;
   }
-  async function sendForm(payload, botcheck) {
+  /* Conversia Google Ads: după o trimitere reușită punem în dataLayer evenimentul „generate_lead”;
+     în GTM, tag-ul „Google Ads – Cerere de ofertă” pornește pe acest eveniment. Nu se trimite pentru
+     spam (honeypot) și nici în versiunea statică fără submitEndpoint. */
+  function trackLead(form) {
+    (window.dataLayer = window.dataLayer || []).push({ event: "generate_lead", lead_form: form });
+  }
+  async function sendForm(payload, botcheck, form) {
     if (!C.submitEndpoint) return true;
     if (botcheck) return true; // honeypot bifat → spam: nu trimitem, dar nu dăm de bănuit
     try {
       const r = await fetch(C.submitEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) });
       const json = await r.json().catch(() => ({}));
-      return r.ok && json.success !== false;
+      const ok = r.ok && json.success !== false;
+      if (ok && form) trackLead(form);
+      return ok;
     } catch (_) { return false; }
   }
   const roNow = (d) => `${d.toLocaleString("ro-RO", { timeZone: "Europe/Bucharest", dateStyle: "long", timeStyle: "short" })} (ora României)`;
@@ -779,7 +787,7 @@
         email: data.email.trim(),
         message: data.message.trim(),
       }, fields);
-      const delivered = await sendForm(payload, data.botcheck);
+      const delivered = await sendForm(payload, data.botcheck, "contact");
       sent.innerHTML = delivered
         ? `<p><b>Mulțumim, ${esc(name.split(" ")[0])}!</b> Mesajul a fost trimis; vă răspundem pe email${phone ? " sau la telefon" : ""}.</p>`
         : `<p><b>Mesajul nu a putut fi trimis.</b> Încercați din nou sau scrieți-ne direct la <a href="mailto:${esc(C.contact.email)}">${esc(C.contact.email)}</a>.</p>`;
@@ -918,7 +926,7 @@
         email: data.email,
         message,
       }, order.fields);
-      const send = () => sendForm(payload, data.botcheck);
+      const send = () => sendForm(payload, data.botcheck, "cerere");
       const delivered = await send();
       // Cererea se salvează local chiar dacă notificarea eșuează (poate fi retrimisă).
       try { const all = JSON.parse(localStorage.getItem("absolvire-cereri") || "[]"); all.push(Object.assign({ delivered }, request)); localStorage.setItem("absolvire-cereri", JSON.stringify(all)); } catch (_) {}
