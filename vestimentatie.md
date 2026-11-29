@@ -57,6 +57,15 @@ Un gest de apreciere pentru cei care v-au îndrumat.
 - Roba se returnează.  
   Accesoriile rămân amintire.
 
+## Cum funcționează închirierea robelor
+
+1. **Cererea pentru clasă** — alegeți pe site culorile robei, tocii și eșarfei și trimiteți cererea. Lista elevilor, sigla și înălțimile se pot completa și după prima solicitare.
+2. **Mărimea, după înălțime** — ne trimiteți înălțimea fiecărui elev, iar noi pregătim roba potrivită. Nu e nevoie de probă.
+3. **Livrare prin curier, în toată țara** — robele și accesoriile ajung la școală înainte de festivitate. Costul transportului se confirmă în oferta pentru clasă.
+4. **Returul, după festivitate** — clasa trimite robele înapoi prin curier. Toca, eșarfa, insigna sau cocarda și diploma rămân la elevi.
+
+Robele se închiriază fără garanție: plătiți doar prețul ținutei, fără depozit. De la 15 pachete plătite, dirigintele primește ținuta gratuit.
+
 Întrebări frecvente
 
 ## Pe scurt, ce trebuie să știți
@@ -76,6 +85,22 @@ De la 15 pachete plătite, clasa primește 1 pachet gratuit pentru diriginte. Pa
 ### Roba se cumpără sau se închiriază?
 
 Roba se închiriază și se returnează; toca, eșarfa, insigna sau cocarda și diploma rămân amintire.
+
+### Trebuie plătită o garanție pentru robe?
+
+Nu. Robele se închiriază fără garanție: plătiți doar prețul ținutei (100 lei per elev cu insignă), fără depozit.
+
+### Cum alegem mărimea robei?
+
+După înălțime: ne trimiteți înălțimea fiecărui elev, iar echipa pregătește roba potrivită. Înălțimile se pot completa și după prima solicitare.
+
+### Livrați robele și în afara Bucureștiului?
+
+Da, prin curier, în toată țara. Robele și accesoriile ajung la școală înainte de festivitate, iar costul transportului se confirmă în oferta personalizată.
+
+### Cum returnăm robele după festivitate?
+
+Clasa trimite robele înapoi prin curier, după festivitate. Toca, eșarfa, insigna sau cocarda și diploma rămân la elevi.
 
 ### Pot cumpăra doar toca sau doar eșarfa?
 

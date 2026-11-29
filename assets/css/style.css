@@ -799,3 +799,5 @@ div.cap-detail label.file { margin-top: 0; }
   /* câmpurile focalizate nu ajung sub previzualizarea lipită */
   html:has(.config, .album-studio) { scroll-padding-top: calc(var(--header-h) + var(--pv-h) + 28px); }
 }
+.rental-head { margin-top: 2.4rem; }
+.rental-steps { max-width: 760px; }

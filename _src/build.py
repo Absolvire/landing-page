@@ -827,6 +827,7 @@ def render(front, body, values, page_name, album=None):
     values["founded"] = seo.FOUNDED
     values["robe_colors"] = seo.or_list(r["name"].lower() for r in data["outfit"]["robes"])
     values["scarf_count"] = len(data["outfit"]["scarves"])
+    values["outfit_bonus_min"] = C["outfitBonusMinQty"]
     co = C.get("company", {})
     values.update({
         "company_name": e(co.get("name", seo.SITE_NAME)), "company_cif": e(co.get("cif", "")), "company_reg": e(co.get("regCom", "")),
