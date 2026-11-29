@@ -39,9 +39,15 @@ for img in thumbs:
     variant = img[:-5] + '-240.webp'
     assert (root / variant).is_file(), f'Lipsește miniatura {variant} (python3 scripts/responsive_images.py --no-measure)'
     referenced.add(variant)
-# variantele responsive (-240/-480/-800) ale unei imagini folosite contează ca folosite
+# straturile de recolorare (Velvet): app.js le cere în varianta -400…-800 potrivită copertei de pe ecran
+for img in [x for a in site['albums'] for x in (a.get('recolor') or {}).values()]:
+    for w in (400, 480, 560, 800):
+        variant = img[:-5] + f'-{w}.webp'
+        assert (root / variant).is_file(), f'Lipsește varianta {variant} (python3 scripts/responsive_images.py --no-measure)'
+        referenced.add(variant)
+# variantele responsive (-240/-400/-480/-560/-800/-1200) ale unei imagini folosite contează ca folosite
 for img in list(referenced):
-    for w in (240, 480, 800, 1200):
+    for w in (240, 400, 480, 560, 800, 1200):
         variant = re.sub(r'\.webp$', f'-{w}.webp', img)
         if variant != img and (root / variant).is_file() and img.endswith('.webp'):
             referenced.add(variant)

@@ -3,7 +3,8 @@
 Pentru fiecare imagine mare folosită direct în paginile generate (și pentru imaginile albumelor din
 data.js, pe care app.js le afișează ca miniaturi):
 1. creează variantele mai mici <nume>-480.webp și <nume>-800.webp (cu `cwebp`), plus miniaturile
-   <nume>-240.webp pentru imaginile afișate în butoanele de alegere (thumb_images);
+   <nume>-240.webp pentru imaginile afișate în butoanele de alegere (thumb_images) și <nume>-400/-560.webp
+   pentru coperțile din studioul albumelor (stage_images);
 2. măsoară în Chrome (fără interfață) lățimea afișată pe telefon (412 px) și pe desktop (1350 și 1920 px)
    și scrie rezultatul în _src/image_sizes.json.
 
@@ -31,9 +32,10 @@ from seo import ROOT, SRC  # noqa: E402
 WIDTHS = (480, 800, 1200)    # lățimile variantelor
 MIN_WIDTH = 600              # imaginile mai înguste nu primesc variante
 THUMB = 240                  # miniaturile din butoanele de alegere (app.js: small() → <nume>-240.webp)
+STAGE = (400, 560)           # coperțile din studioul albumelor: pe telefon se afișează la ~400–500 px reali
 VIEWPORTS = {"m": 412, "d": 1350, "w": 1920}
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-VARIANT = re.compile(r"-(?:%s)\.webp$" % "|".join(map(str, WIDTHS + (THUMB,))))
+VARIANT = re.compile(r"-(?:%s)\.webp$" % "|".join(map(str, WIDTHS + STAGE + (THUMB,))))
 
 MEASURE = """<!doctype html><meta charset="utf-8"><body style="margin:0">
 <pre id="out"></pre><script>
@@ -96,10 +98,22 @@ def thumb_images():
     return sorted(x for x in out if (ROOT / x).is_file())
 
 
+def stage_images(data=None):
+    """Imaginile cu care pornește studioul fiecărui album (coperta sau prima opțiune), celelalte coperți din
+    opțiuni și straturile de recolorare (Velvet): sunt imaginea principală (LCP) a paginii, deci primesc și
+    variantele STAGE (app.js alege stratul de recolorare în aceeași lățime ca coperta de pe ecran)."""
+    out = set()
+    for a in (data or site_data())["albums"]:
+        out.add(a["img"])
+        out |= {x["img"] for x in a.get("options") or [] if x.get("img")}
+        out |= set((a.get("recolor") or {}).values())
+    return sorted(out)
+
+
 def make_variants(images, thumbs):
     """Variante -480/-800 pentru imaginile mari; imaginile albumelor primesc mereu -480 și toate
     miniaturile (`thumbs`) primesc -240."""
-    albums = set(album_images())
+    albums, stage = set(album_images()), set(stage_images())
     if not shutil.which("cwebp"):
         sys.exit("Lipsește cwebp (brew install webp).")
     made = 0
@@ -111,7 +125,7 @@ def make_variants(images, thumbs):
                             str(path), "-o", str(target)], check=True)
             made += 1
 
-    for src in sorted(set(images) | set(thumbs)):
+    for src in sorted(set(images) | set(thumbs) | stage):
         path = ROOT / src
         w, _ = image_size(path)
         for vw in WIDTHS:
@@ -122,6 +136,10 @@ def make_variants(images, thumbs):
                 encode(path, target, min(480, w))  # varianta mică a imaginilor de album, chiar dacă imaginea e mică
         if src in thumbs:
             encode(path, path.with_name(f"{path.stem}-{THUMB}.webp"), min(THUMB, w))
+        if src in stage:
+            for vw in STAGE:
+                if vw < w * 0.9:
+                    encode(path, path.with_name(f"{path.stem}-{vw}.webp"), vw)
     print(f"Variante noi: {made}")
 
 

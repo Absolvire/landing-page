@@ -350,7 +350,13 @@
     // Modele cu o singură fotografie (Velvet): straturile extrase din fotografie (catifea, fundiță)
     // se colorează în nuanțele alese — atât în imaginea mare, cât și în miniatura copertei.
     const recolor = m.recolor ? Object.entries(m.recolor) : [];
-    const layersHtml = () => recolor.map(([opt, img]) => `<span class="recolor-layer" data-recolor="${esc(opt)}" style="--c:${esc(st[opt] ? st[opt].hex : "transparent")};-webkit-mask-image:url('${esc(new URL(img, location.href).href)}');mask-image:url('${esc(new URL(img, location.href).href)}')"><img src="${esc(img)}" alt=""></span>`).join("");
+    // Straturile se descarcă în lățimea copertei de pe ecran (variantele -400…-800 din scripts/responsive_images.py,
+    // altfel originalul de 900 px): pe telefon ~50 KB în loc de ~170 KB, în timp ce se încarcă și coperta.
+    const layerNeed = recolor.length ? $("[data-studio-img]").getBoundingClientRect().width * (window.devicePixelRatio || 1) : 0;
+    const layerW = [400, 480, 560, 800].find((w) => w >= layerNeed);
+    const layerSrc = (img) => (layerW ? img.replace(/\.webp$/, `-${layerW}.webp`) : img);
+    const layersHtml = () => recolor.map(([opt, img]) => { const u = esc(new URL(layerSrc(img), location.href).href);
+      return `<span class="recolor-layer" data-recolor="${esc(opt)}" style="--c:${esc(st[opt] ? st[opt].hex : "transparent")};-webkit-mask-image:url('${u}');mask-image:url('${u}')"><img src="${esc(layerSrc(img))}" alt=""></span>`; }).join("");
     if (recolor.length) $("[data-studio-img]").insertAdjacentHTML("afterend", layersHtml());
 
     function render() {

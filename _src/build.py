@@ -59,7 +59,7 @@ _DIMS = {}
 # scripts/responsive_images.py; fără ele, <img> rămâne doar cu src. Un `sizes` scris în șablon pe un <img>
 # are prioritate față de _src/image_sizes.json (care ține lățimea cea mai mare a imaginii pe tot site-ul),
 # pentru imaginile afișate mult mai mic într-un loc anume (ex. toca și diploma de pe manechinul ținutei).
-VARIANT_WIDTHS = (240, 480, 800, 1200)
+VARIANT_WIDTHS = (240, 400, 480, 560, 800, 1200)
 _SIZES_FILE = SRC / "image_sizes.json"
 IMAGE_SIZES = json.loads(_SIZES_FILE.read_text(encoding="utf8")) if _SIZES_FILE.is_file() else {}
 
@@ -297,6 +297,18 @@ def swatch(o, group, selected):
             f'<span class="sw-chip">{chip}</span><span class="sw-name">{e(o["name"])}{f"<small>cod {e(code)}</small>" if code else ""}</span></button>')
 
 
+def stage_sizes(src):
+    """`sizes` pentru coperta din studioul albumului (imaginea principală a paginii), după CSS: imaginea ocupă
+    86% din previzualizare, care pe telefon are min(lățimea ecranului − 40 px, 40% din înălțimea lui), iar pe
+    desktop ≈ 600 px. Copertele înalte (object-fit: contain) umplu doar raportul lățime/înălțime din pătrat,
+    deci și sizes se scalează cu el: browserul alege varianta -400/-560 pe telefon, nu imaginea de 800–900 px."""
+    w, h = image_size(ROOT / src)
+    r = min(1.0, w / h)
+    k = f" * {r:.3f}" if r < 1 else ""
+    return (f"(max-width: 1020px) and (min-height: 561px) calc(min(86vw - 34px, 34.4vh){k}), "
+            f"(max-width: 1020px) calc(min(86vw - 34px, 533px){k}), {round(518 * r)}px")
+
+
 def studio(html, a):
     """Studioul albumului în starea inițială (prima opțiune aleasă, coperta afișată), la fel cum îl desenează
     initStudio() din app.js: galeria de miniaturi, legenda, eticheta pozei, opțiunile de copertă și estimarea. Fiind deja
@@ -322,6 +334,9 @@ def studio(html, a):
         caption = "Model cu aspect unic — se prezintă produsul exact."
 
     html = html.replace('data-studio-thumbs aria-label="Galeria modelului"></div>', f'data-studio-thumbs aria-label="Galeria modelului">{gallery}</div>')
+    stage_img = (o1 or {}).get("img") or a["img"]
+    if image_size:
+        html = html.replace(f'<img data-studio-img src="{stage_img}"', f'<img data-studio-img src="{stage_img}" sizes="{stage_sizes(stage_img)}"')
     html = html.replace("data-studio-caption></p>", f"data-studio-caption>{e(caption)}</p>")
     if badge:
         html = html.replace("data-studio-badge hidden></span>", f"data-studio-badge>{badge}</span>")
